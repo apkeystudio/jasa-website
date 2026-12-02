@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 import jakartaSansRegular from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url";
 import montserratSemibold from "@fontsource/montserrat/files/montserrat-latin-600-normal.woff2?url";
 import responsivePreview from "../assets/images/landing-page-preview.webp";
@@ -453,5 +455,7 @@ const structuredData = {
         <a href="#hero-title" class="font-medium transition hover:text-[#17251e]">Kembali ke atas ↑</a>
       </div>
     </footer>
+    <Analytics />
+    <SpeedInsights />
   </body>
 </html>
