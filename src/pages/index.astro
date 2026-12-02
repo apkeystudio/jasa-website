@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import Analytics from "@vercel/analytics/astro";
 import SpeedInsights from "@vercel/speed-insights/astro";
 import jakartaSansRegular from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url";
@@ -10,6 +10,51 @@ import "../styles/global.css";
 const canonicalUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : undefined;
+const organizationId = canonicalUrl
+  ? new URL("#organization", canonicalUrl).toString()
+  : undefined;
+const websiteId = canonicalUrl
+  ? new URL("#website", canonicalUrl).toString()
+  : undefined;
+const siteRootUrl = Astro.site?.toString();
+const pageTitle = "Jasa Pembuatan Website Profesional | Jasa Website";
+const pageDescription =
+  "Jasa pembuatan website profesional untuk bisnis dan brand lokal. Website cepat, responsive, SEO-friendly, dengan dukungan revisi dan teknis.";
+const socialImage = await getImage({
+  src: responsivePreview,
+  width: 1200,
+  height: 630,
+  fit: "contain",
+  background: "#e7eaf6",
+  format: "jpeg",
+  quality: 80,
+});
+const socialImageUrl = Astro.site
+  ? new URL(socialImage.src, Astro.site).toString()
+  : undefined;
+const pageSchemas =
+  canonicalUrl && siteRootUrl && organizationId && websiteId
+    ? [
+        {
+          "@type": "WebSite",
+          "@id": websiteId,
+          url: siteRootUrl,
+          name: "Jasa Website",
+          inLanguage: "id-ID",
+          publisher: { "@id": organizationId },
+        },
+        {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
+          url: canonicalUrl,
+          name: pageTitle,
+          description: pageDescription,
+          isPartOf: { "@id": websiteId },
+          about: { "@id": organizationId },
+          inLanguage: "id-ID",
+        },
+      ]
+    : [];
 
 const services = [
   {
@@ -65,10 +110,20 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ProfessionalService",
+      "@type": "Organization",
+      ...(organizationId && { "@id": organizationId }),
       name: "Jasa Website",
-      description:
-        "Jasa pembuatan website company profile, toko online, landing page, dan portofolio yang responsive serta SEO-friendly.",
+      ...(siteRootUrl && { url: siteRootUrl }),
+    },
+    ...pageSchemas,
+    {
+      "@type": "Service",
+      ...(canonicalUrl && { "@id": `${canonicalUrl}#website-service` }),
+      name: "Jasa Pembuatan Website",
+      description: pageDescription,
+      provider: organizationId
+        ? { "@id": organizationId }
+        : { "@type": "Organization", name: "Jasa Website" },
       areaServed: {
         "@type": "Country",
         name: "Indonesia",
@@ -103,7 +158,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Jasa pembuatan website profesional untuk bisnis dan brand lokal. Website cepat, responsive, SEO-friendly, dengan dukungan revisi dan teknis."
+      content={pageDescription}
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#f8f9f5" />
@@ -116,21 +171,42 @@ const structuredData = {
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta
       property="og:title"
-      content="Jasa Pembuatan Website Profesional | Jasa Website"
+      content={pageTitle}
     />
     <meta
       property="og:description"
-      content="Website cepat, responsive, dan SEO-friendly untuk membantu bisnis Anda ditemukan dan mendapatkan leads."
+      content={pageDescription}
     />
+    {socialImageUrl && (
+      <>
+        <meta property="og:image" content={socialImageUrl} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="Contoh tampilan website responsif pada tablet dan ponsel"
+        />
+      </>
+    )}
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Jasa Pembuatan Website Profesional | Jasa Website"
+      content={pageTitle}
     />
     <meta
       name="twitter:description"
-      content="Website cepat, responsive, dan SEO-friendly untuk membantu bisnis Anda ditemukan dan mendapatkan leads."
+      content={pageDescription}
     />
+    {socialImageUrl && (
+      <>
+        <meta name="twitter:image" content={socialImageUrl} />
+        <meta
+          name="twitter:image:alt"
+          content="Contoh tampilan website responsif pada tablet dan ponsel"
+        />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Jasa Pembuatan Website Profesional | Jasa Website</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -417,7 +493,7 @@ const structuredData = {
             {faqs.map((faq) => (
               <details class="group py-5 sm:py-6">
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-semibold leading-6 marker:hidden sm:text-lg">
-                  {faq.question}
+                  <h3 class="text-base font-semibold leading-6 sm:text-lg">{faq.question}</h3>
                   <span class="grid size-8 shrink-0 place-items-center rounded-full border border-[#17251e]/15 text-[#526057] transition group-open:rotate-45 group-open:bg-[#c8ef75] group-open:text-[#17251e]" aria-hidden="true">+</span>
                 </summary>
                 <p class="max-w-2xl pt-3 pr-10 text-sm leading-7 text-[#69766d] sm:text-base">{faq.answer}</p>
