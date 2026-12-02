@@ -1,0 +1,457 @@
+---
+import { Image } from "astro:assets";
+import jakartaSansRegular from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url";
+import montserratSemibold from "@fontsource/montserrat/files/montserrat-latin-600-normal.woff2?url";
+import responsivePreview from "../assets/images/landing-page-preview.webp";
+import "../styles/global.css";
+
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : undefined;
+
+const services = [
+  {
+    number: "01",
+    name: "Website Company Profile",
+    description: "Tampilkan profil, layanan, dan keunggulan bisnis Anda secara profesional.",
+    label: "Untuk bisnis",
+  },
+  {
+    number: "02",
+    name: "Website Toko Online",
+    description: "Susun katalog produk yang jelas dan bantu pelanggan berbelanja dengan mudah.",
+    label: "Untuk produk",
+  },
+  {
+    number: "03",
+    name: "Landing Page",
+    description: "Arahkan perhatian ke satu penawaran, campaign, atau tujuan konversi.",
+    label: "Untuk campaign",
+  },
+  {
+    number: "04",
+    name: "Website Personal & Portofolio",
+    description: "Kenalkan keahlian, karya, dan jasa personal dalam satu profil online.",
+    label: "Untuk profesional",
+  },
+];
+
+const faqs = [
+  {
+    question: "Layanan pembuatan website apa saja yang tersedia?",
+    answer:
+      "Layanan mencakup website company profile, toko online, landing page, serta website personal atau portofolio. Struktur halaman disesuaikan dengan kebutuhan bisnis dan tujuan promosi.",
+  },
+  {
+    question: "Apakah website dibuat responsive untuk perangkat mobile?",
+    answer:
+      "Ya. Desain website dibuat responsive agar tampil dan mudah digunakan di HP, tablet, maupun desktop.",
+  },
+  {
+    question: "Apakah website sudah dioptimasi untuk SEO?",
+    answer:
+      "Struktur website disusun SEO-friendly, dengan halaman layanan dan konten yang rapi agar lebih mudah dipahami mesin pencari. Hasil peringkat tetap bergantung pada banyak faktor di luar pembuatan website.",
+  },
+  {
+    question: "Bagaimana website membantu mendatangkan leads?",
+    answer:
+      "Website dapat menempatkan tombol WhatsApp dan formulir di titik yang relevan, menjawab pertanyaan calon pelanggan, serta mengukur konversi dengan Google Analytics 4, Google Ads, dan Meta Pixel.",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      name: "Jasa Website",
+      description:
+        "Jasa pembuatan website company profile, toko online, landing page, dan portofolio yang responsive serta SEO-friendly.",
+      areaServed: {
+        "@type": "Country",
+        name: "Indonesia",
+      },
+      serviceType: [
+        "Jasa pembuatan website",
+        "Website company profile",
+        "Website toko online",
+        "Landing page",
+        "Website portofolio",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jasa pembuatan website profesional untuk bisnis dan brand lokal. Website cepat, responsive, SEO-friendly, dengan dukungan revisi dan teknis."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#f8f9f5" />
+    <link rel="preload" href={jakartaSansRegular} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={montserratSemibold} as="font" type="font/woff2" crossorigin="anonymous" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Jasa Website" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta
+      property="og:title"
+      content="Jasa Pembuatan Website Profesional | Jasa Website"
+    />
+    <meta
+      property="og:description"
+      content="Website cepat, responsive, dan SEO-friendly untuk membantu bisnis Anda ditemukan dan mendapatkan leads."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Jasa Pembuatan Website Profesional | Jasa Website"
+    />
+    <meta
+      name="twitter:description"
+      content="Website cepat, responsive, dan SEO-friendly untuk membantu bisnis Anda ditemukan dan mendapatkan leads."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Jasa Pembuatan Website Profesional | Jasa Website</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+
+  <body class="text-[#17251e] antialiased">
+    <div class="bg-[#17251e] px-4 py-2.5 text-center text-xs font-medium tracking-wide text-white sm:text-sm">
+      Website bisnis yang rapi, cepat, dan siap berkembang
+      <a
+        href="#layanan"
+        class="ml-1 inline-flex items-center gap-1 font-semibold text-[#c8ef75] underline-offset-4 hover:underline"
+      >
+        Kenali layanan kami <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <header class="relative z-10 border-b border-[#17251e]/[0.07] bg-[#f8f9f5]">
+      <nav
+        class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12"
+        aria-label="Navigasi utama"
+      >
+        <a href="/" class="flex items-center gap-2.5" aria-label="Jasa Website - halaman utama">
+          <span class="grid size-10 place-items-center rounded-xl bg-[#17251e] text-sm font-bold text-[#c8ef75]">JW</span>
+          <span class="text-base font-bold tracking-tight">jasa<span class="text-[#6b8f34]">website</span></span>
+        </a>
+
+        <div class="hidden items-center gap-8 text-sm font-medium text-[#526057] md:flex">
+          <a class="transition hover:text-[#17251e]" href="#layanan">Layanan</a>
+          <a class="transition hover:text-[#17251e]" href="#keunggulan">Keunggulan</a>
+          <a class="transition hover:text-[#17251e]" href="#faq">FAQ</a>
+        </div>
+
+        <details class="relative md:hidden">
+          <summary class="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-[#17251e]/15 text-[#17251e] marker:hidden" aria-label="Buka navigasi">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-5">
+              <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </summary>
+          <div class="absolute right-0 top-12 z-30 grid min-w-48 gap-1 rounded-2xl border border-[#17251e]/10 bg-white p-2 text-sm font-medium text-[#526057] shadow-xl">
+            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="#layanan">Layanan</a>
+            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="#keunggulan">Keunggulan</a>
+            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="#faq">FAQ</a>
+            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="#kontak">Kontak</a>
+          </div>
+        </details>
+
+        <a
+          href="#kontak"
+          class="hidden rounded-full bg-[#17251e] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2a4032] focus-visible:outline-offset-4 md:inline-flex"
+        >
+          Konsultasi proyek <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="overflow-hidden" aria-labelledby="hero-title">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.03fr_0.97fr] lg:gap-14 lg:px-12 lg:pb-24 lg:pt-20">
+          <div class="max-w-2xl">
+            <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#17251e]/10 bg-white px-3.5 py-2 text-xs font-semibold tracking-wide text-[#526057] sm:text-sm">
+              <span class="size-2 rounded-full bg-[#8db949]"></span>
+              WEBSITE BISNIS, DIBUAT DENGAN TUJUAN
+            </p>
+            <h1
+              id="hero-title"
+              class="text-[clamp(2.6rem,6.1vw,5.25rem)] leading-[1.04] font-semibold tracking-[-0.065em] text-[#17251e]"
+            >
+              Website yang
+              <span class="relative inline-block whitespace-nowrap">
+                bekerja
+                <span class="absolute -bottom-1 left-0 -z-10 h-3 w-full rounded-full bg-[#c8ef75] sm:-bottom-2 sm:h-4"></span>
+              </span>
+              untuk bisnis Anda.
+            </h1>
+            <p class="mt-6 max-w-xl text-base leading-7 text-[#5d6a61] sm:text-lg sm:leading-8">
+              Jasa pembuatan website profesional yang cepat, mobile-first, dan SEO-friendly — dirancang untuk mengubah pengunjung menjadi pelanggan.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#kontak"
+                class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2a4032]"
+              >
+                Mulai konsultasi <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="#layanan"
+                class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#17251e]/15 px-7 text-sm font-semibold text-[#17251e] transition hover:border-[#17251e]/40 hover:bg-white"
+              >
+                Lihat jenis layanan
+              </a>
+            </div>
+
+            <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-xs font-medium text-[#526057] sm:text-sm">
+              <li class="flex items-center gap-2"><span class="text-[#729c38]" aria-hidden="true">✓</span>Tanpa biaya tersembunyi</li>
+              <li class="flex items-center gap-2"><span class="text-[#729c38]" aria-hidden="true">✓</span>Garansi dan revisi</li>
+              <li class="flex items-center gap-2"><span class="text-[#729c38]" aria-hidden="true">✓</span>Dukungan teknis</li>
+            </ul>
+          </div>
+
+          <div class="relative mx-auto w-full max-w-[610px] lg:ml-auto">
+            <div class="relative overflow-hidden rounded-[1.75rem] border border-white bg-[#e7eaf6] p-3 shadow-lg sm:rounded-[2rem] sm:p-4 sm:shadow-[0_30px_90px_-38px_rgba(23,37,30,0.3)]">
+              <img
+                src="/assets/images/website-design-preview.svg"
+                alt="Ilustrasi website bisnis dengan tampilan desktop dan ponsel yang responsif"
+                width="900"
+                height="760"
+                fetchpriority="high"
+                class="w-full rounded-[1.2rem] sm:rounded-[1.45rem]"
+              />
+            </div>
+            <div class="absolute -bottom-5 left-2 flex items-center gap-3 rounded-2xl border border-[#17251e]/[0.06] bg-white px-4 py-3 shadow-lg sm:-bottom-6 sm:left-7 sm:px-5 sm:py-4">
+              <span class="grid size-10 place-items-center rounded-xl bg-[#eef5df] text-lg text-[#52762c]" aria-hidden="true">↗</span>
+              <span>
+                <span class="block text-xs font-semibold text-[#17251e] sm:text-sm">Siap di semua layar</span>
+                <span class="mt-0.5 block text-[11px] text-[#758078] sm:text-xs">Mobile-first, dari awal</span>
+              </span>
+            </div>
+            <div class="absolute -right-2 top-5 rounded-full border border-[#17251e]/[0.06] bg-white px-3.5 py-2 text-xs font-semibold text-[#526057] shadow-md sm:-right-4 sm:top-8 sm:px-4 sm:py-2.5">
+              Dibangun untuk bertumbuh <span class="ml-1 text-[#729c38]" aria-hidden="true">✳</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-[#17251e]/[0.07] bg-white" aria-label="Manfaat utama">
+        <div class="mx-auto grid max-w-7xl gap-0 px-5 sm:px-8 md:grid-cols-3 lg:px-12">
+          <div class="flex gap-4 border-b border-[#17251e]/[0.08] py-6 md:border-b-0 md:py-8 md:pr-8">
+            <span class="mt-0.5 text-xl text-[#729c38]" aria-hidden="true">✳</span>
+            <div>
+              <h2 class="text-sm font-semibold">Desain profesional & responsif</h2>
+              <p class="mt-1.5 text-sm leading-6 text-[#758078]">Nyaman digunakan di HP, tablet, dan desktop.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 border-b border-[#17251e]/[0.08] py-6 md:border-x md:border-b-0 md:px-8 md:py-8">
+            <span class="mt-0.5 text-xl text-[#729c38]" aria-hidden="true">◎</span>
+            <div>
+              <h2 class="text-sm font-semibold">Struktur SEO-friendly</h2>
+              <p class="mt-1.5 text-sm leading-6 text-[#758078]">Konten tertata agar mudah dipahami mesin pencari.</p>
+            </div>
+          </div>
+          <div class="flex gap-4 py-6 md:py-8 md:pl-8">
+            <span class="mt-0.5 text-xl text-[#729c38]" aria-hidden="true">↗</span>
+            <div>
+              <h2 class="text-sm font-semibold">Ringan dan fokus pada konversi</h2>
+              <p class="mt-1.5 text-sm leading-6 text-[#758078]">Pengalaman cepat dengan langkah yang jelas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="layanan" class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="services-title">
+        <div class="mx-auto max-w-7xl">
+          <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold tracking-[0.18em] text-[#6b8f34] uppercase">LAYANAN WEBSITE</p>
+              <h2 id="services-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
+                Pilih website yang pas untuk tujuan Anda.
+              </h2>
+            </div>
+            <p class="max-w-md text-sm leading-7 text-[#69766d] sm:text-base">
+              Struktur halaman, performa, dan arah promosi disesuaikan dengan kebutuhan bisnis Anda.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+            {services.map((service) => (
+              <article class="group flex min-h-64 flex-col rounded-2xl border border-[#17251e]/[0.09] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#8db949]/70 hover:shadow-[0_16px_40px_-24px_rgba(23,37,30,0.25)] sm:p-7">
+                <div class="flex items-center justify-between">
+                  <span class="grid size-11 place-items-center rounded-full bg-[#f0f4e9] text-sm font-semibold text-[#658b32] transition group-hover:bg-[#c8ef75]">{service.number}</span>
+                  <span class="rounded-full bg-[#f7f8f4] px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[#758078]">{service.label}</span>
+                </div>
+                <h3 class="mt-7 text-lg font-semibold tracking-tight">{service.name}</h3>
+                <p class="mt-2 text-sm leading-6 text-[#758078]">{service.description}</p>
+                <a class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#52762c] hover:text-[#17251e]" href="#kontak">
+                  Diskusikan kebutuhan <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="responsive-title">
+        <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <figure class="overflow-hidden rounded-[1.75rem] border border-[#17251e]/[0.08] bg-[#e8ebf3] p-3 shadow-[0_24px_70px_-36px_rgba(23,37,30,0.28)] sm:rounded-[2rem] sm:p-4">
+            <Image
+              src={responsivePreview}
+              alt="Contoh desain landing page yang ditampilkan pada tablet dan beberapa ukuran ponsel"
+              widths={[320, 480, 640]}
+              sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 1024px) 50vw, 50vw"
+              format="webp"
+              quality={70}
+              loading="lazy"
+              decoding="async"
+              class="w-full rounded-[1.25rem] sm:rounded-[1.5rem]"
+            />
+            <figcaption class="px-3 pb-2 pt-4 text-center text-xs font-medium text-[#69766d] sm:text-sm">
+              Contoh tampilan website di tablet dan ponsel
+            </figcaption>
+          </figure>
+
+          <div>
+            <p class="text-xs font-bold tracking-[0.18em] text-[#6b8f34] uppercase">DESAIN PROFESIONAL & RESPONSIF</p>
+            <h2 id="responsive-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
+              Nyaman dilihat di setiap ukuran layar.
+            </h2>
+            <p class="mt-5 text-sm leading-7 text-[#69766d] sm:text-base">
+              Tampilan website otomatis menyesuaikan ukuran layar HP, tablet, dan desktop agar pengunjung mudah membaca dan menggunakan setiap halaman.
+            </p>
+            <ul class="mt-7 space-y-4 text-sm font-medium text-[#526057]">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-[#729c38]" aria-hidden="true">✓</span>
+                <span>Layout yang jelas dan mudah digunakan di perangkat mobile.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 text-[#729c38]" aria-hidden="true">✓</span>
+                <span>Tampilan yang tetap rapi di tablet dan desktop.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="keunggulan" class="scroll-mt-8 bg-[#17251e] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="growth-title">
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+          <div class="lg:sticky lg:top-12 lg:self-start">
+            <p class="text-xs font-bold tracking-[0.18em] text-[#c8ef75] uppercase">DARI KLIK MENJADI PELANGGAN</p>
+            <h2 id="growth-title" class="mt-4 max-w-lg text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
+              Bukan sekadar online. Siap bantu bisnis melangkah.
+            </h2>
+            <p class="mt-5 max-w-md text-sm leading-7 text-white/65 sm:text-base">
+              Setiap bagian website punya peran: membantu calon pelanggan menemukan Anda, memahami penawaran, lalu mengambil langkah berikutnya.
+            </p>
+            <a href="#kontak" class="mt-8 inline-flex items-center gap-2 rounded-full bg-[#c8ef75] px-6 py-3.5 text-sm font-semibold text-[#17251e] transition hover:bg-[#d8f59b]">
+              Rencanakan website Anda <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="divide-y divide-white/15 border-y border-white/15">
+            <article class="grid gap-3 py-7 sm:grid-cols-[3.5rem_1fr] sm:gap-5 sm:py-9">
+              <span class="pt-1 text-sm font-medium text-[#c8ef75]">01</span>
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight">Datangkan trafik yang relevan</h3>
+                <p class="mt-3 max-w-xl text-sm leading-7 text-white/65">
+                  Mulai dengan struktur SEO teknis, halaman untuk layanan utama, dan konten yang menjawab pertanyaan dengan jelas—mudah dipahami manusia maupun mesin pencari.
+                </p>
+              </div>
+            </article>
+            <article class="grid gap-3 py-7 sm:grid-cols-[3.5rem_1fr] sm:gap-5 sm:py-9">
+              <span class="pt-1 text-sm font-medium text-[#c8ef75]">02</span>
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight">Ubah kunjungan menjadi leads</h3>
+                <p class="mt-3 max-w-xl text-sm leading-7 text-white/65">
+                  Sajikan informasi yang menjawab kebutuhan calon pembeli, dengan tombol WhatsApp dan formulir singkat pada titik yang tepat.
+                </p>
+              </div>
+            </article>
+            <article class="grid gap-3 py-7 sm:grid-cols-[3.5rem_1fr] sm:gap-5 sm:py-9">
+              <span class="pt-1 text-sm font-medium text-[#c8ef75]">03</span>
+              <div>
+                <h3 class="text-xl font-semibold tracking-tight">Ukur hasil dan optimalkan</h3>
+                <p class="mt-3 max-w-xl text-sm leading-7 text-white/65">
+                  Pasang tracking konversi Google Analytics 4, Google Ads, atau Meta Pixel untuk memahami halaman dan campaign yang menghasilkan leads.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="faq-title">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <div>
+            <p class="text-xs font-bold tracking-[0.18em] text-[#6b8f34] uppercase">TANYA JAWAB</p>
+            <h2 id="faq-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl">
+              Yang sering ingin diketahui.
+            </h2>
+            <p class="mt-4 max-w-sm text-sm leading-7 text-[#69766d]">
+              Jawaban singkat seputar jasa pembuatan website, dari jenis layanan hingga optimasi pencarian.
+            </p>
+          </div>
+          <div class="divide-y divide-[#17251e]/10 border-y border-[#17251e]/10">
+            {faqs.map((faq) => (
+              <details class="group py-5 sm:py-6">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-semibold leading-6 marker:hidden sm:text-lg">
+                  {faq.question}
+                  <span class="grid size-8 shrink-0 place-items-center rounded-full border border-[#17251e]/15 text-[#526057] transition group-open:rotate-45 group-open:bg-[#c8ef75] group-open:text-[#17251e]" aria-hidden="true">+</span>
+                </summary>
+                <p class="max-w-2xl pt-3 pr-10 text-sm leading-7 text-[#69766d] sm:text-base">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="kontak" class="scroll-mt-8 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28" aria-labelledby="contact-title">
+        <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] bg-[#c8ef75] px-6 py-10 sm:rounded-[2rem] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+          <div class="absolute -right-12 -top-24 size-64 rounded-full border-[40px] border-[#17251e]/[0.05] sm:-right-5 sm:-top-36 sm:size-96 sm:border-[60px]"></div>
+          <div class="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold tracking-[0.18em] text-[#435c24] uppercase">LANGKAH BERIKUTNYA</p>
+              <h2 id="contact-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.05em] text-[#17251e] sm:text-4xl lg:text-5xl">
+                Punya rencana bikin website? Mari mulai dari kebutuhan Anda.
+              </h2>
+              <p class="mt-4 max-w-xl text-sm leading-7 text-[#43543c] sm:text-base">
+                Ceritakan tujuan bisnis Anda. Kami bantu menentukan jenis website dan struktur yang paling sesuai.
+              </p>
+            </div>
+            <a href="#layanan" class="inline-flex min-h-14 shrink-0 items-center justify-center gap-3 self-start rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2a4032] md:self-auto">
+              Jelajahi layanan <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[#17251e]/[0.08] bg-white px-5 py-8 sm:px-8 lg:px-12">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-[#69766d] sm:flex-row sm:items-center sm:justify-between">
+        <a href="/" class="font-bold tracking-tight text-[#17251e]">jasa<span class="text-[#6b8f34]">website</span></a>
+        <p>Jasa pembuatan website profesional untuk bisnis Indonesia.</p>
+        <a href="#hero-title" class="font-medium transition hover:text-[#17251e]">Kembali ke atas ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
