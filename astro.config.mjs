@@ -21,7 +21,10 @@ export default defineConfig({
   integrations: siteUrl
     ? [
         sitemap({
-          filter: (page) => !page.endsWith("/robots.txt"),
+          filter: (page) => {
+            const pathname = new URL(page).pathname;
+            return !["/robots.txt", "/kontak/", "/tentang-kami/"].includes(pathname);
+          },
         }),
       ]
     : [],

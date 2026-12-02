@@ -1,0 +1,16 @@
+---
+interface Props {
+  description: string;
+  topHref?: string;
+}
+
+const { description, topHref = "#hero-title" } = Astro.props;
+---
+
+<footer class="border-t border-[#17251e]/[0.08] bg-white px-5 py-8 sm:px-8 lg:px-12">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-[#69766d] sm:flex-row sm:items-center sm:justify-between">
+    <a href="/" class="font-bold tracking-tight text-[#17251e]">jasa<span class="text-[#6b8f34]">website</span></a>
+    <p>{description}</p>
+    <a href={topHref} class="font-medium transition hover:text-[#17251e]">Kembali ke atas ↑</a>
+  </div>
+</footer>

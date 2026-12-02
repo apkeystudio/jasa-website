@@ -1,0 +1,446 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import jakartaSansRegular from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url";
+import montserratSemibold from "@fontsource/montserrat/files/montserrat-latin-600-normal.woff2?url";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import TopBar from "../components/TopBar.astro";
+import "../styles/global.css";
+
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : undefined;
+const siteRootUrl = Astro.site?.toString();
+const organizationId = canonicalUrl
+  ? new URL("#organization", canonicalUrl).toString()
+  : undefined;
+const websiteId = canonicalUrl
+  ? new URL("#website", canonicalUrl).toString()
+  : undefined;
+const serviceId = canonicalUrl
+  ? new URL("#custom-plugin-service", canonicalUrl).toString()
+  : undefined;
+
+const pageTitle = "Jasa Custom Plugin WordPress & WooCommerce | Jasa Website";
+const pageDescription =
+  "Jasa custom plugin WordPress dan WooCommerce untuk fitur, integrasi API, checkout, dashboard, atau custom code sesuai kebutuhan. Harga mulai Rp250.000.";
+
+const faqs = [
+  {
+    question: "Apa itu jasa custom plugin WordPress?",
+    answer:
+      "Jasa custom plugin WordPress adalah layanan pembuatan fungsi khusus untuk website WordPress, baik sebagai plugin baru maupun custom code, agar sesuai dengan kebutuhan dan alur bisnis.",
+  },
+  {
+    question: "Apa bedanya plugin custom dengan custom code?",
+    answer:
+      "Plugin custom dibuat sebagai komponen terpisah yang bisa dikelola di WordPress. Custom code dapat ditambahkan sebagai snippet atau fungsi pada tema, misalnya melalui functions.php, shortcode, hooks, atau filters. Pilihannya bergantung pada ruang lingkup dan cara fitur akan dikelola.",
+  },
+  {
+    question: "Fitur apa yang bisa dibuat untuk WooCommerce?",
+    answer:
+      "Contohnya form pemesanan dengan kalkulasi harga, unduhan quotation atau invoice dari cart, integrasi API pihak ketiga, dan alur checkout WhatsApp. Ketersediaan integrasi mengikuti dokumentasi, akses, dan kebutuhan teknis layanan terkait.",
+  },
+  {
+    question: "Apakah custom plugin bisa terhubung ke payment gateway atau CRM?",
+    answer:
+      "Integrasi ke layanan seperti payment gateway, CRM, ERP, atau marketplace dapat dirancang jika layanan tersebut menyediakan API atau metode integrasi yang diperlukan. Detailnya perlu ditinjau sebelum ruang lingkup dan estimasi ditentukan.",
+  },
+  {
+    question: "Berapa harga jasa custom plugin WordPress?",
+    answer:
+      "Harga mulai dari Rp250.000. Biaya akhir bergantung pada jumlah fitur, integrasi, dan kompleksitas kebutuhan, sehingga perlu ditentukan setelah ruang lingkupnya dibahas.",
+  },
+  {
+    question: "Apakah plugin custom pasti lebih cepat dan aman?",
+    answer:
+      "Tidak ada implementasi yang otomatis menjamin kecepatan atau keamanan. Custom code dapat menghindari fitur yang tidak dibutuhkan, tetapi hasilnya tetap bergantung pada kualitas implementasi, kompatibilitas tema dan plugin lain, pengujian, serta lingkungan hosting.",
+  },
+];
+
+const pageSchemas =
+  canonicalUrl && siteRootUrl && organizationId && websiteId
+    ? [
+        {
+          "@type": "WebSite",
+          "@id": websiteId,
+          url: siteRootUrl,
+          name: "Jasa Website",
+          inLanguage: "id-ID",
+          publisher: { "@id": organizationId },
+        },
+        {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
+          url: canonicalUrl,
+          name: pageTitle,
+          description: pageDescription,
+          isPartOf: { "@id": websiteId },
+          about: { "@id": organizationId },
+          inLanguage: "id-ID",
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              name: "Beranda",
+              item: siteRootUrl,
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Jasa Custom Plugin WordPress",
+              item: canonicalUrl,
+            },
+          ],
+        },
+      ]
+    : [];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      ...(organizationId && { "@id": organizationId }),
+      name: "Jasa Website",
+      ...(siteRootUrl && { url: siteRootUrl }),
+    },
+    ...pageSchemas,
+    {
+      "@type": "Service",
+      ...(serviceId && { "@id": serviceId }),
+      name: "Jasa Custom Plugin WordPress",
+      description: pageDescription,
+      provider: organizationId
+        ? { "@id": organizationId }
+        : { "@type": "Organization", name: "Jasa Website" },
+      areaServed: {
+        "@type": "Country",
+        name: "Indonesia",
+      },
+      serviceType: [
+        "Custom plugin WordPress",
+        "Pengembangan WooCommerce",
+        "Integrasi API WordPress",
+        "Custom code WordPress",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#11131b" />
+    <link rel="preload" href={jakartaSansRegular} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={montserratSemibold} as="font" type="font/woff2" crossorigin="anonymous" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Jasa Website" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+
+  <body class="bg-[#f6f5f2] text-[#191a20] antialiased">
+    <TopBar
+      message="Pengembangan custom plugin WordPress mulai Rp250.000"
+      href="#harga"
+      linkLabel="Lihat estimasi"
+    />
+    <Navbar />
+
+    <main>
+      <nav class="border-b border-[#191a20]/10 bg-white px-5 py-3 sm:px-8 lg:px-12" aria-label="Breadcrumb">
+        <ol class="mx-auto flex max-w-7xl items-center gap-2 text-xs text-[#73747d] sm:text-sm">
+          <li><a class="hover:text-[#191a20]" href="/">Beranda</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="font-medium text-[#191a20]">Jasa Custom Plugin WordPress</li>
+        </ol>
+      </nav>
+
+      <section id="hero-title" class="relative overflow-hidden bg-[#11131b] px-5 pb-20 pt-16 text-white sm:px-8 sm:pb-24 sm:pt-24 lg:px-12 lg:pb-28 lg:pt-28" aria-labelledby="page-heading">
+        <div class="pointer-events-none absolute -right-36 -top-40 size-[28rem] rounded-full border border-[#d6ff56]/10 sm:size-[42rem]">
+          <div class="absolute inset-10 rounded-full border border-[#d6ff56]/10 sm:inset-16"></div>
+          <div class="absolute inset-24 rounded-full border border-[#d6ff56]/10 sm:inset-32"></div>
+        </div>
+        <div class="relative mx-auto max-w-5xl text-center">
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[11px] font-semibold tracking-[0.16em] text-[#d6ff56] uppercase">
+            <span class="size-1.5 rounded-full bg-[#d6ff56]"></span>
+            WordPress & WooCommerce
+          </p>
+          <h1 id="page-heading" class="mx-auto mt-7 max-w-4xl text-4xl leading-[1.08] font-semibold tracking-[-0.055em] sm:text-5xl lg:text-7xl">
+            Fitur yang pas untuk cara kerja bisnis Anda.
+          </h1>
+          <p class="mx-auto mt-6 max-w-3xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+            Jasa custom plugin WordPress membantu membangun fungsi khusus—mulai dari alur WooCommerce hingga integrasi API—tanpa menambahkan fitur umum yang tidak diperlukan.
+          </p>
+          <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="#layanan" class="inline-flex min-h-12 items-center justify-center rounded-full bg-[#d6ff56] px-6 text-sm font-bold text-[#11131b] transition hover:bg-white">
+              Lihat jenis layanan <span class="ml-2" aria-hidden="true">↓</span>
+            </a>
+            <a href="#harga" class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/20 px-6 text-sm font-semibold text-white transition hover:border-[#d6ff56] hover:text-[#d6ff56]">
+              Harga mulai Rp250.000
+            </a>
+          </div>
+        </div>
+
+        <div class="relative mx-auto mt-14 max-w-4xl rounded-2xl border border-white/10 bg-[#1a1d27] p-4 shadow-2xl shadow-black/20 sm:mt-20 sm:p-6">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div class="flex items-center gap-2" aria-hidden="true">
+              <span class="size-2.5 rounded-full bg-[#ff6a5e]"></span>
+              <span class="size-2.5 rounded-full bg-[#ffd166]"></span>
+              <span class="size-2.5 rounded-full bg-[#70d6a5]"></span>
+            </div>
+            <span class="font-mono text-[10px] tracking-wide text-white/45 sm:text-xs">custom-checkout.php</span>
+            <span class="rounded-full bg-[#d6ff56]/10 px-2.5 py-1 text-[10px] font-semibold text-[#d6ff56]">CONTOH</span>
+          </div>
+          <pre class="overflow-x-auto py-5 text-left font-mono text-xs leading-7 sm:px-4 sm:text-sm"><code><span class="text-[#c792ea]">add_action</span><span class="text-white/70">(</span>
+  <span class="text-[#c3e88d]">'woocommerce_checkout_order_processed'</span>,
+  <span class="text-[#c3e88d]">'custom_order_handler'</span>
+<span class="text-white/70">);</span></code></pre>
+          <div class="flex flex-col gap-2 border-t border-white/10 pt-4 text-[11px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
+            <span>Ilustrasi implementasi fungsi khusus</span>
+            <span class="font-mono text-[#d6ff56]">WordPress <span aria-hidden="true">/</span> WooCommerce</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-b border-[#191a20]/10 bg-[#dfe8ff] px-5 py-7 sm:px-8 lg:px-12" aria-label="Ringkasan layanan">
+        <div class="mx-auto grid max-w-7xl gap-5 text-sm sm:grid-cols-3 sm:gap-8">
+          <p class="flex items-center gap-3"><span class="font-mono text-xs text-[#536fea]">01</span><span>Plugin dibuat dari nol</span></p>
+          <p class="flex items-center gap-3"><span class="font-mono text-xs text-[#536fea]">02</span><span>Custom code tanpa plugin terpisah</span></p>
+          <p class="flex items-center gap-3"><span class="font-mono text-xs text-[#536fea]">03</span><span>Integrasi untuk alur bisnis</span></p>
+        </div>
+      </section>
+
+      <section id="layanan" class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="service-heading">
+        <div class="mx-auto max-w-7xl">
+          <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
+              <p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#536fea] uppercase">01 / LAYANAN</p>
+              <h2 id="service-heading" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.05em] sm:text-4xl">
+                Dua cara membangun fungsi yang Anda perlukan.
+              </h2>
+              <p class="mt-5 max-w-md text-sm leading-7 text-[#686a73] sm:text-base">
+                Implementasi dipilih berdasarkan ruang lingkup, kebutuhan pengelolaan, dan bagaimana fitur akan digunakan di website.
+              </p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <article class="flex flex-col border-t-4 border-[#536fea] bg-white p-6 shadow-[0_20px_60px_-48px_rgba(17,19,27,0.5)] sm:p-8">
+                <p class="font-mono text-xs text-[#536fea]">PLUGIN / 01</p>
+                <h3 class="mt-5 text-xl font-semibold tracking-tight">Plugin custom dari nol</h3>
+                <p class="mt-3 text-sm leading-6 text-[#686a73]">Fitur khusus yang dikelola sebagai plugin WordPress, termasuk kebutuhan WooCommerce.</p>
+                <ul class="mt-6 space-y-3 text-sm leading-6 text-[#343640]">
+                  <li class="flex gap-2"><span class="text-[#536fea]">↳</span>Form pemesanan dengan kalkulasi harga</li>
+                  <li class="flex gap-2"><span class="text-[#536fea]">↳</span>Unduh quotation atau invoice dari cart</li>
+                  <li class="flex gap-2"><span class="text-[#536fea]">↳</span>Integrasi API pihak ketiga</li>
+                  <li class="flex gap-2"><span class="text-[#536fea]">↳</span>WhatsApp chat checkout</li>
+                </ul>
+              </article>
+              <article class="flex flex-col border-t-4 border-[#ff784f] bg-[#f0ede7] p-6 sm:p-8">
+                <p class="font-mono text-xs text-[#ca5531]">CUSTOM CODE / 02</p>
+                <h3 class="mt-5 text-xl font-semibold tracking-tight">Fungsi tanpa plugin terpisah</h3>
+                <p class="mt-3 text-sm leading-6 text-[#686a73]">Untuk kebutuhan yang lebih sederhana, fungsi dapat ditambahkan sebagai kode khusus sesuai struktur website.</p>
+                <ul class="mt-6 space-y-3 text-sm leading-6 text-[#343640]">
+                  <li class="flex gap-2"><span class="text-[#ca5531]">↳</span>Custom function di functions.php</li>
+                  <li class="flex gap-2"><span class="text-[#ca5531]">↳</span>Shortcode untuk konten dinamis</li>
+                  <li class="flex gap-2"><span class="text-[#ca5531]">↳</span>Custom hooks dan filters</li>
+                  <li class="flex gap-2"><span class="text-[#ca5531]">↳</span>Modifikasi tema tanpa plugin terpisah</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="solusi" class="scroll-mt-8 overflow-hidden bg-[#dfe8ff] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="solutions-heading">
+        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+          <div>
+            <p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#536fea] uppercase">02 / RUANG LINGKUP</p>
+            <h2 id="solutions-heading" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.05em] sm:text-4xl">
+              Dari satu otomatisasi sampai dashboard bisnis.
+            </h2>
+            <p class="mt-5 text-sm leading-7 text-[#555d70] sm:text-base">
+              Fitur disusun berdasarkan kebutuhan operasional—bukan daftar fungsi generik yang harus dipakai semua bisnis.
+            </p>
+          </div>
+          <div class="divide-y divide-[#191a20]/15 border-y border-[#191a20]/15">
+            <article class="grid gap-3 py-6 sm:grid-cols-[10rem_1fr] sm:gap-8">
+              <h3 class="font-mono text-xs font-semibold tracking-wide text-[#536fea] uppercase">Pengembangan sistem</h3>
+              <p class="text-sm leading-7 text-[#343640]">Membership dan subscription, marketplace, booking dan reservasi, serta e-learning.</p>
+            </article>
+            <article class="grid gap-3 py-6 sm:grid-cols-[10rem_1fr] sm:gap-8">
+              <h3 class="font-mono text-xs font-semibold tracking-wide text-[#536fea] uppercase">Integrasi API</h3>
+              <p class="text-sm leading-7 text-[#343640]">WhatsApp automation, payment gateway seperti Midtrans atau Duitku, CRM, ERP, dan marketplace—sesuai akses serta dokumentasi API yang tersedia.</p>
+            </article>
+            <article class="grid gap-3 py-6 sm:grid-cols-[10rem_1fr] sm:gap-8">
+              <h3 class="font-mono text-xs font-semibold tracking-wide text-[#536fea] uppercase">Dashboard custom</h3>
+              <p class="text-sm leading-7 text-[#343640]">Laporan bisnis, statistik pengguna, dan pemantauan aktivitas yang relevan dengan operasional.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="manfaat" class="scroll-mt-8 bg-[#11131b] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="benefits-heading">
+        <div class="mx-auto max-w-7xl">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#d6ff56] uppercase">03 / PENDEKATAN</p>
+              <h2 id="benefits-heading" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.05em] sm:text-4xl">
+                Mengapa fungsi custom bisa lebih sesuai?
+              </h2>
+            </div>
+            <p class="max-w-md text-sm leading-7 text-white/60">
+              Hasilnya tetap bergantung pada spesifikasi, kualitas implementasi, dan pengujian di website yang digunakan.
+            </p>
+          </div>
+          <div class="mt-12 grid gap-px overflow-hidden border border-white/10 bg-white/10 md:grid-cols-3">
+            <article class="bg-[#11131b] p-6 sm:p-8">
+              <span class="font-mono text-xs text-[#d6ff56]">A / FLEKSIBEL</span>
+              <h3 class="mt-8 text-xl font-semibold">Mengikuti alur bisnis</h3>
+              <p class="mt-3 text-sm leading-7 text-white/60">Fitur dapat dirancang untuk kebutuhan spesifik, bukan memaksa proses bisnis menyesuaikan plugin umum.</p>
+            </article>
+            <article class="bg-[#11131b] p-6 sm:p-8">
+              <span class="font-mono text-xs text-[#d6ff56]">B / TERARAH</span>
+              <h3 class="mt-8 text-xl font-semibold">Fokus pada fungsi inti</h3>
+              <p class="mt-3 text-sm leading-7 text-white/60">Ruang lingkup yang jelas membantu menghindari fitur tambahan yang tidak diperlukan; dampak performa perlu tetap diuji.</p>
+            </article>
+            <article class="bg-[#11131b] p-6 sm:p-8">
+              <span class="font-mono text-xs text-[#d6ff56]">C / TERINTEGRASI</span>
+              <h3 class="mt-8 text-xl font-semibold">Terhubung dengan sistem</h3>
+              <p class="mt-3 text-sm leading-7 text-white/60">Fungsi dapat dihubungkan dengan WooCommerce atau layanan lain jika akses dan metode integrasinya mendukung.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="process-heading">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-24">
+          <div>
+            <p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#536fea] uppercase">04 / ALUR KERJA</p>
+            <h2 id="process-heading" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.05em] sm:text-4xl">
+              Mulai dari masalahnya, bukan langsung menambah plugin.
+            </h2>
+          </div>
+          <ol class="border-l border-[#191a20]/15">
+            <li class="relative grid gap-3 pb-8 pl-7 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <span class="absolute -left-[5px] top-1 size-2.5 rounded-full bg-[#536fea] ring-4 ring-[#f6f5f2]"></span>
+              <h3 class="font-semibold">Tentukan kebutuhan</h3>
+              <p class="text-sm leading-7 text-[#686a73]">Catat masalah, pengguna, alur saat ini, serta fungsi yang ingin dicapai.</p>
+            </li>
+            <li class="relative grid gap-3 pb-8 pl-7 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <span class="absolute -left-[5px] top-1 size-2.5 rounded-full bg-[#536fea] ring-4 ring-[#f6f5f2]"></span>
+              <h3 class="font-semibold">Pilih pendekatan</h3>
+              <p class="text-sm leading-7 text-[#686a73]">Tentukan apakah kebutuhan cocok dibuat sebagai plugin, custom code, atau integrasi.</p>
+            </li>
+            <li class="relative grid gap-3 pl-7 sm:grid-cols-[12rem_1fr] sm:gap-6">
+              <span class="absolute -left-[5px] top-1 size-2.5 rounded-full bg-[#ff784f] ring-4 ring-[#f6f5f2]"></span>
+              <h3 class="font-semibold">Uji ruang lingkup</h3>
+              <p class="text-sm leading-7 text-[#686a73]">Periksa kompatibilitas dan akses yang dibutuhkan sebelum implementasi digunakan di website.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="harga" class="scroll-mt-8 bg-[#f0ede7] px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="price-heading">
+        <div class="mx-auto grid max-w-7xl overflow-hidden border border-[#191a20]/10 bg-white lg:grid-cols-[1fr_0.85fr]">
+          <div class="p-7 sm:p-10 lg:p-14">
+            <p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#536fea] uppercase">05 / ESTIMASI</p>
+            <h2 id="price-heading" class="mt-4 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">Harga jasa custom plugin WordPress</h2>
+            <p class="mt-5 max-w-xl text-sm leading-7 text-[#686a73] sm:text-base">
+              Harga mulai dari Rp250.000. Estimasi akhir ditentukan setelah fitur, integrasi, dan tingkat kompleksitas kebutuhan diketahui.
+            </p>
+          </div>
+          <div class="flex flex-col justify-center bg-[#536fea] p-7 text-white sm:p-10 lg:p-14">
+            <p class="font-mono text-xs tracking-[0.15em] text-white/70 uppercase">HARGA MULAI DARI</p>
+            <p class="mt-3 text-5xl font-semibold tracking-[-0.06em] sm:text-6xl">Rp250.000</p>
+            <p class="mt-4 text-sm leading-6 text-white/75">Biaya final mengikuti ruang lingkup dan kebutuhan integrasi.</p>
+            <a href="/#kontak" class="mt-7 inline-flex min-h-12 items-center justify-center self-start rounded-full bg-[#d6ff56] px-6 text-sm font-bold text-[#11131b] transition hover:bg-white">
+              Diskusikan kebutuhan <span class="ml-2" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="faq-heading">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <div>
+            <p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#536fea] uppercase">06 / TANYA JAWAB</p>
+            <h2 id="faq-heading" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.05em] sm:text-4xl">
+              Pertanyaan seputar plugin custom.
+            </h2>
+            <p class="mt-4 max-w-sm text-sm leading-7 text-[#686a73]">
+              Jawaban ringkas tentang layanan, integrasi, harga, dan batasan implementasi.
+            </p>
+          </div>
+          <div class="divide-y divide-[#191a20]/15 border-y border-[#191a20]/15">
+            {faqs.map((faq) => (
+              <details class="group py-5 sm:py-6">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-5 marker:hidden">
+                  <h3 class="text-base leading-6 font-semibold sm:text-lg">{faq.question}</h3>
+                  <span class="grid size-8 shrink-0 place-items-center rounded-full border border-[#191a20]/20 font-mono transition group-open:rotate-45 group-open:bg-[#d6ff56]" aria-hidden="true">+</span>
+                </summary>
+                <p class="max-w-2xl pt-3 pr-10 text-sm leading-7 text-[#686a73]">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="kontak" class="scroll-mt-8 px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28" aria-labelledby="next-step-heading">
+        <div class="mx-auto grid max-w-7xl gap-8 border-y-2 border-[#191a20] py-8 sm:py-10 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p class="font-mono text-xs font-semibold tracking-[0.18em] text-[#536fea] uppercase">LANGKAH BERIKUTNYA</p>
+            <h2 id="next-step-heading" class="mt-3 text-2xl leading-tight font-semibold tracking-[-0.04em] sm:text-3xl">
+              Sudah tahu fungsi yang ingin dibuat?
+            </h2>
+            <p class="mt-3 max-w-2xl text-sm leading-7 text-[#686a73]">
+              Siapkan gambaran alur, pengguna, dan sistem yang perlu terhubung. Estimasi lebih jelas setelah kebutuhan tersebut ditinjau.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="#harga" class="inline-flex min-h-12 items-center justify-center rounded-full bg-[#11131b] px-6 text-sm font-semibold text-white transition hover:bg-[#536fea]">
+              Lihat harga <span class="ml-2" aria-hidden="true">↑</span>
+            </a>
+            <a href="/jasa-landing-page/" class="inline-flex min-h-12 items-center justify-center rounded-full border border-[#191a20]/20 px-6 text-sm font-semibold transition hover:border-[#536fea] hover:text-[#536fea]">
+              Lihat jasa landing page
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer description="Pengembangan custom plugin WordPress dan WooCommerce." />
+    <Analytics />
+    <SpeedInsights />
+  </body>
+</html>

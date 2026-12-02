@@ -5,6 +5,9 @@ import SpeedInsights from "@vercel/speed-insights/astro";
 import jakartaSansRegular from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url";
 import montserratSemibold from "@fontsource/montserrat/files/montserrat-latin-600-normal.woff2?url";
 import responsivePreview from "../assets/images/landing-page-preview.webp";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import TopBar from "../components/TopBar.astro";
 import "../styles/global.css";
 
 const canonicalUrl = Astro.site
@@ -74,12 +77,22 @@ const services = [
     name: "Landing Page",
     description: "Arahkan perhatian ke satu penawaran, campaign, atau tujuan konversi.",
     label: "Untuk campaign",
+    href: "/jasa-landing-page/",
+    linkText: "Lihat paket landing page",
   },
   {
     number: "04",
     name: "Website Personal & Portofolio",
     description: "Kenalkan keahlian, karya, dan jasa personal dalam satu profil online.",
     label: "Untuk profesional",
+  },
+  {
+    number: "05",
+    name: "Custom Plugin WordPress",
+    description: "Tambahkan fungsi khusus WordPress atau WooCommerce sesuai alur bisnis Anda.",
+    label: "Untuk alur khusus",
+    href: "/jasa-custom-plugin-wordpress/",
+    linkText: "Lihat jasa custom plugin",
   },
 ];
 
@@ -213,54 +226,12 @@ const structuredData = {
   </head>
 
   <body class="text-[#17251e] antialiased">
-    <div class="bg-[#17251e] px-4 py-2.5 text-center text-xs font-medium tracking-wide text-white sm:text-sm">
-      Website bisnis yang rapi, cepat, dan siap berkembang
-      <a
-        href="#layanan"
-        class="ml-1 inline-flex items-center gap-1 font-semibold text-[#c8ef75] underline-offset-4 hover:underline"
-      >
-        Kenali layanan kami <span aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    <header class="relative z-10 border-b border-[#17251e]/[0.07] bg-[#f8f9f5]">
-      <nav
-        class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12"
-        aria-label="Navigasi utama"
-      >
-        <a href="/" class="flex items-center gap-2.5" aria-label="Jasa Website - halaman utama">
-          <span class="grid size-10 place-items-center rounded-xl bg-[#17251e] text-sm font-bold text-[#c8ef75]">JW</span>
-          <span class="text-base font-bold tracking-tight">jasa<span class="text-[#6b8f34]">website</span></span>
-        </a>
-
-        <div class="hidden items-center gap-8 text-sm font-medium text-[#526057] md:flex">
-          <a class="transition hover:text-[#17251e]" href="#layanan">Layanan</a>
-          <a class="transition hover:text-[#17251e]" href="#keunggulan">Keunggulan</a>
-          <a class="transition hover:text-[#17251e]" href="#faq">FAQ</a>
-        </div>
-
-        <details class="relative md:hidden">
-          <summary class="grid size-10 cursor-pointer list-none place-items-center rounded-full border border-[#17251e]/15 text-[#17251e] marker:hidden" aria-label="Buka navigasi">
-            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" class="size-5">
-              <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-            </svg>
-          </summary>
-          <div class="absolute right-0 top-12 z-30 grid min-w-48 gap-1 rounded-2xl border border-[#17251e]/10 bg-white p-2 text-sm font-medium text-[#526057] shadow-xl">
-            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="#layanan">Layanan</a>
-            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="#keunggulan">Keunggulan</a>
-            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="#faq">FAQ</a>
-            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="#kontak">Kontak</a>
-          </div>
-        </details>
-
-        <a
-          href="#kontak"
-          class="hidden rounded-full bg-[#17251e] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#2a4032] focus-visible:outline-offset-4 md:inline-flex"
-        >
-          Konsultasi proyek <span aria-hidden="true">↗</span>
-        </a>
-      </nav>
-    </header>
+    <TopBar
+      message="Website bisnis yang rapi, cepat, dan siap berkembang"
+      href="#layanan"
+      linkLabel="Kenali layanan kami"
+    />
+    <Navbar />
 
     <main>
       <section class="overflow-hidden" aria-labelledby="hero-title">
@@ -372,7 +343,7 @@ const structuredData = {
             </p>
           </div>
 
-          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
             {services.map((service) => (
               <article class="group flex min-h-64 flex-col rounded-2xl border border-[#17251e]/[0.09] bg-white p-6 transition duration-200 hover:-translate-y-1 hover:border-[#8db949]/70 hover:shadow-[0_16px_40px_-24px_rgba(23,37,30,0.25)] sm:p-7">
                 <div class="flex items-center justify-between">
@@ -381,8 +352,8 @@ const structuredData = {
                 </div>
                 <h3 class="mt-7 text-lg font-semibold tracking-tight">{service.name}</h3>
                 <p class="mt-2 text-sm leading-6 text-[#758078]">{service.description}</p>
-                <a class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#52762c] hover:text-[#17251e]" href="#kontak">
-                  Diskusikan kebutuhan <span aria-hidden="true">→</span>
+                <a class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#52762c] hover:text-[#17251e]" href={service.href ?? "#kontak"}>
+                  {service.linkText ?? "Diskusikan kebutuhan"} <span aria-hidden="true">→</span>
                 </a>
               </article>
             ))}
@@ -524,13 +495,7 @@ const structuredData = {
       </section>
     </main>
 
-    <footer class="border-t border-[#17251e]/[0.08] bg-white px-5 py-8 sm:px-8 lg:px-12">
-      <div class="mx-auto flex max-w-7xl flex-col gap-4 text-sm text-[#69766d] sm:flex-row sm:items-center sm:justify-between">
-        <a href="/" class="font-bold tracking-tight text-[#17251e]">jasa<span class="text-[#6b8f34]">website</span></a>
-        <p>Jasa pembuatan website profesional untuk bisnis Indonesia.</p>
-        <a href="#hero-title" class="font-medium transition hover:text-[#17251e]">Kembali ke atas ↑</a>
-      </div>
-    </footer>
+    <Footer description="Jasa pembuatan website profesional untuk bisnis Indonesia." />
     <Analytics />
     <SpeedInsights />
   </body>
