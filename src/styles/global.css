@@ -20,6 +20,11 @@
   scroll-behavior: smooth;
 }
 
+/* Keep anchor targets visible below the sticky navbar. */
+html {
+  scroll-padding-top: 5rem;
+}
+
 h1,
 h2,
 h3 {

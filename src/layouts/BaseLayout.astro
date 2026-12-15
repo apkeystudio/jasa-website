@@ -1,0 +1,157 @@
+---
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
+import jakartaSansRegular from "@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2?url";
+import montserratSemibold from "@fontsource/montserrat/files/montserrat-latin-600-normal.woff2?url";
+import Favicons from "../components/Favicons.astro";
+import {
+  absoluteUrl,
+  BRAND_NAME,
+  KNOWS_ABOUT,
+  SITE_DESCRIPTION,
+  SITE_LANGUAGE,
+  SITE_LOCALE,
+} from "../lib/seo";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageType?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogType?: string;
+  pageType?: "WebPage" | "CollectionPage" | "ContactPage" | "AboutPage";
+  pageSchema?: Record<string, unknown>;
+  organization?: Record<string, unknown>;
+  schemaNodes?: Record<string, unknown>[];
+  noindex?: boolean;
+  themeColor?: string;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description,
+  path = Astro.url.pathname,
+  ogImage,
+  ogImageAlt,
+  ogImageType,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
+  ogType = "website",
+  pageType = "WebPage",
+  pageSchema = {},
+  organization = {},
+  schemaNodes = [],
+  noindex = false,
+  themeColor = "#f8f9f5",
+  bodyClass = "text-[#17251e] antialiased",
+} = Astro.props;
+
+const site = Astro.site;
+const siteRootUrl = site ? new URL("/", site).toString() : undefined;
+const canonicalUrl = site ? new URL(path, site).toString() : undefined;
+
+// Stable, root-based entity IDs. Every page references the SAME Organization
+// and WebSite nodes, so search engines unify them into one knowledge-graph entity.
+const organizationId = site ? new URL("#organization", site).toString() : undefined;
+const websiteId = site ? new URL("#website", site).toString() : undefined;
+
+const logoUrl = absoluteUrl("/img/logo/logo.webp", site);
+const socialImageUrl = ogImage ? absoluteUrl(ogImage, site) ?? ogImage : undefined;
+
+const pageNode = {
+  "@type": pageType,
+  ...(canonicalUrl && { "@id": canonicalUrl, url: canonicalUrl }),
+  name: title,
+  description,
+  inLanguage: SITE_LANGUAGE,
+  ...(websiteId && { isPartOf: { "@id": websiteId } }),
+  ...(organizationId && { about: { "@id": organizationId } }),
+  ...pageSchema,
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      ...(organizationId && { "@id": organizationId }),
+      name: BRAND_NAME,
+      ...(siteRootUrl && { url: siteRootUrl }),
+      description: SITE_DESCRIPTION,
+      ...(logoUrl && { logo: logoUrl, image: logoUrl }),
+      knowsAbout: KNOWS_ABOUT,
+      areaServed: { "@type": "Country", name: "Indonesia" },
+      ...organization,
+    },
+    ...(websiteId && siteRootUrl
+      ? [
+          {
+            "@type": "WebSite",
+            "@id": websiteId,
+            url: siteRootUrl,
+            name: BRAND_NAME,
+            description: SITE_DESCRIPTION,
+            inLanguage: SITE_LANGUAGE,
+            publisher: { "@id": organizationId },
+          },
+        ]
+      : []),
+    pageNode,
+    ...schemaNodes,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}
+    />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="preload" href={jakartaSansRegular} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={montserratSemibold} as="font" type="font/woff2" crossorigin="anonymous" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={SITE_LOCALE} />
+    <meta property="og:site_name" content={BRAND_NAME} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {socialImageUrl && (
+      <>
+        <meta property="og:image" content={socialImageUrl} />
+        {ogImageType && <meta property="og:image:type" content={ogImageType} />}
+        <meta property="og:image:width" content={String(ogImageWidth)} />
+        <meta property="og:image:height" content={String(ogImageHeight)} />
+        {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
+      </>
+    )}
+    <meta name="twitter:card" content={socialImageUrl ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
+    {socialImageUrl && ogImageAlt && <meta name="twitter:image:alt" content={ogImageAlt} />}
+    <Favicons />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body class={bodyClass}>
+    <slot />
+    {Astro.site && (
+      <>
+        <Analytics />
+        <SpeedInsights />
+      </>
+    )}
+  </body>
+</html>

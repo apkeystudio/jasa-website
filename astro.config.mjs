@@ -14,20 +14,21 @@ const siteUrl =
   normalizeSiteUrl(process.env.VERCEL_PROJECT_PRODUCTION_URL) ??
   (process.env.VERCEL_ENV === "production"
     ? normalizeSiteUrl(process.env.VERCEL_URL)
-    : undefined);
+    : undefined) ??
+  "https://bangunkode.com";
 
 export default defineConfig({
   site: siteUrl,
-  integrations: siteUrl
-    ? [
-        sitemap({
-          filter: (page) => {
-            const pathname = new URL(page).pathname;
-            return !["/robots.txt", "/kontak/", "/tentang-kami/"].includes(pathname);
-          },
-        }),
-      ]
-    : [],
+  // Keep canonical tags, sitemap URLs and internal links on one consistent form.
+  trailingSlash: "always",
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        const pathname = new URL(page).pathname;
+        return !["/robots.txt"].includes(pathname);
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

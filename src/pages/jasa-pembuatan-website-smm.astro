@@ -1,0 +1,629 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import TopBar from "../components/TopBar.astro";
+import "../styles/global.css";
+
+const title = "Jasa Pembuatan Website SMM Rp1.500.000 | Bangunkode";
+const description =
+  "Jasa pembuatan website SMM dengan multi API service dan multi pembayaran bank dan crypto. Teknologi Laravel, React, Astro, dan Tailwind. Harga Rp1.500.000 termasuk domain .com, server VPS/shared hosting, free maintenance 6 bulan, dan free bug 6 bulan.";
+
+const whatsappNumber = "6282221584446";
+const whatsappDisplay = "+62 822-2158-4446";
+const email = "hai@bangunkode.com";
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  "Halo Bangunkode, saya ingin konsultasi pembuatan website SMM.",
+)}`;
+const emailUrl = `mailto:${email}?subject=${encodeURIComponent(
+  "Konsultasi pembuatan website SMM",
+)}`;
+
+const serviceId = Astro.site
+  ? new URL("#smm-website-service", Astro.site).toString()
+  : undefined;
+
+const faqs = [
+  {
+    question: "Apa saja yang termasuk dalam paket Rp1.500.000?",
+    answer:
+      "Pembuatan website SMM, integrasi multi API service, sistem pembayaran bank dan crypto, domain .com, server VPS atau shared hosting, serta free maintenance dan free bug selama 6 bulan.",
+  },
+  {
+    question: "Apa yang dimaksud multi API service?",
+    answer:
+      "Website dihubungkan melalui API ke provider SMM yang Anda pakai. Katalog layanan dan status order diambil dari provider tersebut, sehingga pengelolaan panel cukup dilakukan dari satu dashboard. Provider dan akses API-nya dibahas saat konsultasi.",
+  },
+  {
+    question: "Pembayaran apa saja yang bisa diterima?",
+    answer:
+      "Transfer bank dan pembayaran crypto. Metode dan jaringan yang dipakai disesuaikan dengan payment gateway atau provider yang dipilih, dan disepakati sebelum pengerjaan.",
+  },
+  {
+    question: "Apakah domain dan server sudah termasuk?",
+    answer:
+      "Ya. Paket ini sudah termasuk domain .com dan server VPS atau shared hosting untuk menempatkan website Anda.",
+  },
+  {
+    question: "Apa cakupan free maintenance dan free bug 6 bulan?",
+    answer:
+      "Selama 6 bulan, perbaikan bug dan perawatan teknis dari pekerjaan awal tidak dikenakan biaya. Penambahan fitur baru di luar lingkup awal dibicarakan terpisah.",
+  },
+];
+
+const schemaNodes = [
+  {
+    "@type": "Service",
+    ...(serviceId && { "@id": serviceId }),
+    name: "Jasa Pembuatan Website SMM",
+    description,
+    provider: { "@id": new URL("#organization", Astro.site!).toString() },
+    areaServed: { "@type": "Country", name: "Indonesia" },
+    serviceType: [
+      "Jasa pembuatan website SMM",
+      "Multi API service",
+      "Multi pembayaran bank dan crypto",
+    ],
+    offers: {
+      "@type": "Offer",
+      price: 1500000,
+      priceCurrency: "IDR",
+      description:
+        "Pembuatan website SMM multi API dan multi pembayaran bank dan crypto, termasuk domain .com, server VPS/shared hosting, free maintenance 6 bulan, dan free bug 6 bulan.",
+    },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/img/seo/og-beranda.jpg"
+  ogImageAlt="Jasa pembuatan website SMM Bangunkode dengan multi API service dan multi pembayaran bank dan crypto"
+  ogImageType="image/jpeg"
+  ogImageWidth={1200}
+  ogImageHeight={675}
+  schemaNodes={schemaNodes}
+>
+  <TopBar
+    message="Website SMM Rp1.500.000, domain dan server termasuk"
+    href="#paket"
+    linkLabel="Lihat paket"
+  />
+  <Navbar />
+
+  <main>
+    <!-- Hero -->
+    <section class="overflow-hidden" aria-labelledby="hero-title">
+      <div
+        class="mx-auto grid max-w-7xl items-center gap-12 px-5 pt-12 pb-16 sm:px-8 sm:pt-16 sm:pb-20 lg:grid-cols-[1.03fr_0.97fr] lg:gap-14 lg:px-12 lg:pt-20 lg:pb-24"
+      >
+        <div class="max-w-2xl">
+          <p
+            class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#17251e]/10 bg-white px-3.5 py-2 text-xs font-semibold tracking-wide text-[#526057] sm:text-sm"
+          >
+            <span class="size-2 rounded-full bg-[#8db949]" aria-hidden="true"></span>
+            PAKET WEBSITE SMM
+          </p>
+          <h1
+            id="hero-title"
+            class="text-[clamp(2.6rem,6.1vw,5.25rem)] leading-[1.04] font-semibold tracking-[-0.065em] text-[#17251e]"
+          >
+            Website SMM satu paket, Rp1.500.000.
+          </h1>
+          <p
+            class="mt-6 max-w-xl text-base leading-7 text-[#5d6a61] sm:text-lg sm:leading-8"
+          >
+            Website SMM dengan multi API service dan pembayaran bank serta crypto.
+            Dibangun dengan Laravel, React, Astro, dan Tailwind. Domain .com dan
+            server VPS atau shared hosting sudah termasuk, ditambah free
+            maintenance dan free bug selama 6 bulan.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-14 items-center justify-center rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white transition hover:bg-[#2a4032]"
+            >
+              Konsultasi via WhatsApp
+            </a>
+            <a
+              href="#paket"
+              class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#17251e]/15 px-7 text-sm font-semibold text-[#17251e] transition hover:border-[#17251e]/40 hover:bg-white"
+            >
+              Lihat rincian paket
+            </a>
+          </div>
+
+          <ul
+            class="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#17251e]/10 pt-6 text-xs font-medium text-[#526057] sm:text-sm"
+          >
+            <li class="flex items-center gap-2">
+              <svg class="size-4 shrink-0 text-[#52762c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              Domain .com termasuk
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="size-4 shrink-0 text-[#52762c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              VPS atau shared hosting
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="size-4 shrink-0 text-[#52762c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              Maintenance dan bug 6 bulan
+            </li>
+          </ul>
+        </div>
+
+        <!-- Ilustrasi panel -->
+        <div class="relative mx-auto w-full max-w-[610px] lg:ml-auto">
+          <div
+            class="overflow-hidden rounded-[1.75rem] border border-white bg-[#e7eaf6] p-3 shadow-lg sm:rounded-[2rem] sm:p-4 sm:shadow-[0_30px_90px_-38px_rgba(23,37,30,0.3)]"
+          >
+            <div class="overflow-hidden rounded-[1.2rem] bg-white sm:rounded-[1.45rem]">
+              <div
+                class="flex items-center gap-3 border-b border-[#17251e]/10 bg-[#17251e] px-5 py-3.5"
+              >
+                <span class="flex gap-1.5" aria-hidden="true">
+                  <span class="size-2.5 rounded-full bg-[#ef4444]"></span>
+                  <span class="size-2.5 rounded-full bg-[#eab308]"></span>
+                  <span class="size-2.5 rounded-full bg-[#22c55e]"></span>
+                </span>
+                <span class="text-xs font-medium text-white/80">panel-anda.com</span>
+                <span
+                  class="ml-auto inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-[#c8ef75]"
+                >
+                  <span class="size-1.5 rounded-full bg-[#c8ef75]" aria-hidden="true"></span>
+                  API terhubung
+                </span>
+              </div>
+
+              <div class="p-5 sm:p-6">
+                <p class="text-base font-semibold text-[#17251e]">Ringkasan panel SMM</p>
+                <p class="mt-1 text-sm text-[#5f6b62]">
+                  Katalog layanan dan status order dari provider Anda.
+                </p>
+
+                <div class="mt-5 grid grid-cols-2 gap-3">
+                  <div class="rounded-xl bg-[#f8f9f5] p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.12em] text-[#758078] uppercase">
+                      Provider
+                    </p>
+                    <p class="mt-1.5 text-sm font-semibold text-[#17251e]">Multi API service</p>
+                  </div>
+                  <div class="rounded-xl bg-[#eef5df] p-4">
+                    <p class="text-[11px] font-semibold tracking-[0.12em] text-[#557428] uppercase">
+                      Pembayaran
+                    </p>
+                    <p class="mt-1.5 text-sm font-semibold text-[#17251e]">Bank dan crypto</p>
+                  </div>
+                </div>
+
+                <ul class="mt-5 divide-y divide-[#17251e]/[0.08] text-sm">
+                  <li class="flex items-center gap-3 py-3">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f8f9f5] text-[#3f5e20]" aria-hidden="true">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5Z" /><path d="M3 13l9 5 9-5" /></svg>
+                    </span>
+                    <span>
+                      <span class="block font-semibold text-[#17251e]">Katalog layanan</span>
+                      <span class="text-[#5f6b62]">Diambil dari provider SMM Anda</span>
+                    </span>
+                  </li>
+                  <li class="flex items-center gap-3 py-3">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f8f9f5] text-[#3f5e20]" aria-hidden="true">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L3.5 7.5 7 11" /><path d="M3.5 7.5H16" /><path d="M17 13l3.5 3.5L17 20" /><path d="M20.5 16.5H8" /></svg>
+                    </span>
+                    <span>
+                      <span class="block font-semibold text-[#17251e]">Status order</span>
+                      <span class="text-[#5f6b62]">Terpantau dari dashboard</span>
+                    </span>
+                  </li>
+                  <li class="flex items-center gap-3 py-3">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f8f9f5] text-[#3f5e20]" aria-hidden="true">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18" /><path d="M7 15h4" /></svg>
+                    </span>
+                    <span>
+                      <span class="block font-semibold text-[#17251e]">Deposit bank</span>
+                      <span class="text-[#5f6b62]">Transfer bank</span>
+                    </span>
+                  </li>
+                  <li class="flex items-center gap-3 py-3">
+                    <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f8f9f5] text-[#3f5e20]" aria-hidden="true">
+                      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M9.6 9.2h4.8M9.6 12h4.8M10.2 9.2v5.6M13.8 9.2v5.6" /></svg>
+                    </span>
+                    <span>
+                      <span class="block font-semibold text-[#17251e]">Deposit crypto</span>
+                      <span class="text-[#5f6b62]">Pembayaran crypto</span>
+                    </span>
+                  </li>
+                </ul>
+
+                <p class="mt-4 text-[11px] text-[#758078]">Ilustrasi tampilan panel.</p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="absolute -bottom-5 left-2 flex items-center gap-3 rounded-2xl border border-[#17251e]/[0.06] bg-white px-4 py-3 shadow-lg sm:-bottom-6 sm:left-7 sm:px-5 sm:py-4"
+          >
+            <span class="grid size-10 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5L12 3Z" /><path d="M9 12l2 2 4-4" /></svg>
+            </span>
+            <span>
+              <span class="block text-xs font-semibold text-[#17251e] sm:text-sm">Free bug 6 bulan</span>
+              <span class="mt-0.5 block text-[11px] text-[#758078] sm:text-xs">Termasuk free maintenance</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi paket -->
+    <section
+      id="fitur"
+      class="scroll-mt-8 border-y border-[#17251e]/[0.07] bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      aria-labelledby="features-title"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold tracking-[0.16em] text-[#557428] uppercase">Isi paket</p>
+          <h2
+            id="features-title"
+            class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] text-[#17251e] sm:text-4xl"
+          >
+            Empat hal yang sudah termasuk.
+          </h2>
+          <p class="mt-5 text-sm leading-7 text-[#5b675e] sm:text-base">
+            Tidak perlu menyewa domain, server, dan integrasi secara terpisah.
+            Semuanya disiapkan dalam satu paket.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-14">
+          <article class="rounded-2xl border border-[#17251e]/[0.09] bg-white p-6 sm:p-7">
+            <span class="grid size-11 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3v4M15.5 3v4" /><path d="M6 7h12v3a6 6 0 0 1-6 6 6 6 0 0 1-6-6V7Z" /><path d="M12 16v5" /></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold tracking-tight text-[#17251e]">Multi API service</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5f6b62]">
+              Website terhubung ke provider SMM melalui API. Katalog layanan dan
+              status order ditarik dari provider, dan pengelolaannya cukup dari
+              satu dashboard.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-[#17251e]/[0.09] bg-white p-6 sm:p-7">
+            <span class="grid size-11 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 10h18" /><path d="M7 15h4" /></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold tracking-tight text-[#17251e]">Pembayaran bank dan crypto</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5f6b62]">
+              Pengguna bisa mengisi saldo lewat transfer bank atau pembayaran
+              crypto. Metode yang dipakai disepakati sebelum pengerjaan.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-[#17251e]/[0.09] bg-white p-6 sm:p-7">
+            <span class="grid size-11 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17" /><path d="M12 3.5c2.5 2.3 3.8 5.2 3.8 8.5s-1.3 6.2-3.8 8.5c-2.5-2.3-3.8-5.2-3.8-8.5S9.5 5.8 12 3.5Z" /></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold tracking-tight text-[#17251e]">Domain .com dan server</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5f6b62]">
+              Domain .com dan server VPS atau shared hosting sudah termasuk
+              dalam paket, jadi website bisa langsung ditempatkan dan dibuka
+              pengunjung.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-[#17251e]/[0.09] bg-white p-6 sm:p-7">
+            <span class="grid size-11 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14.5 12l-2.5-2.5 2.7-3.2Z" /></svg>
+            </span>
+            <h3 class="mt-5 text-lg font-semibold tracking-tight text-[#17251e]">Maintenance dan bug 6 bulan</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5f6b62]">
+              Perawatan teknis dan perbaikan bug dari pekerjaan awal diberikan
+              gratis selama 6 bulan. Fitur baru di luar lingkup awal
+              dibicarakan terpisah.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teknologi -->
+    <section
+      id="teknologi"
+      class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      aria-labelledby="technology-title"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold tracking-[0.16em] text-[#557428] uppercase">Teknologi</p>
+          <h2
+            id="technology-title"
+            class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] text-[#17251e] sm:text-4xl"
+          >
+            Laravel, React, Astro, dan Tailwind.
+          </h2>
+          <p class="mt-4 text-sm leading-7 text-[#5b675e] sm:text-base">
+            Masing-masing menangani satu bagian: backend dan API, dashboard,
+            halaman publik, dan tampilan.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="rounded-2xl border border-[#17251e]/[0.09] bg-white p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01" /></svg>
+            </span>
+            <h3 class="mt-4 text-base font-semibold text-[#17251e]">Laravel</h3>
+            <p class="mt-1.5 text-sm leading-6 text-[#5f6b62]">
+              Backend, API ke provider, dan pengolahan order dan pembayaran.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-[#17251e]/[0.09] bg-white p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none" /><ellipse cx="12" cy="12" rx="9.5" ry="4" /><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)" /><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)" /></svg>
+            </span>
+            <h3 class="mt-4 text-base font-semibold text-[#17251e]">React</h3>
+            <p class="mt-1.5 text-sm leading-6 text-[#5f6b62]">
+              Dashboard panel untuk katalog, order, dan saldo.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-[#17251e]/[0.09] bg-white p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L12 4l7 15" /><path d="M8.6 13.5h6.8" /></svg>
+            </span>
+            <h3 class="mt-4 text-base font-semibold text-[#17251e]">Astro</h3>
+            <p class="mt-1.5 text-sm leading-6 text-[#5f6b62]">
+              Halaman publik yang ringan, termasuk halaman depan dan harga.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-[#17251e]/[0.09] bg-white p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-[#eef5df] text-[#3f5e20]" aria-hidden="true">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c2.5-3 5-3 7.5 0s5 3 7.5 0c1-1.2 2-1.7 3-1.5" /><path d="M3 15c2.5-3 5-3 7.5 0s5 3 7.5 0c1-1.2 2-1.7 3-1.5" /></svg>
+            </span>
+            <h3 class="mt-4 text-base font-semibold text-[#17251e]">Tailwind CSS</h3>
+            <p class="mt-1.5 text-sm leading-6 text-[#5f6b62]">
+              Tampilan yang konsisten di ponsel dan desktop.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket dan harga -->
+    <section
+      id="paket"
+      class="scroll-mt-8 bg-[#17251e] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      aria-labelledby="package-title"
+    >
+      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-20">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.16em] text-[#c8ef75] uppercase">Paket website SMM</p>
+          <h2
+            id="package-title"
+            class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl"
+          >
+            Satu harga, semua kebutuhan dasar panel sudah ada.
+          </h2>
+          <p class="mt-5 max-w-xl text-sm leading-7 text-white/70 sm:text-base">
+            Domain, server, dan integrasi API disiapkan bersamaan dengan
+            pembuatan website, bukan diurus belakangan.
+          </p>
+          <p class="mt-8 text-4xl font-semibold tracking-tight text-[#c8ef75] sm:text-5xl">
+            Rp1.500.000
+          </p>
+          <p class="mt-2 text-sm text-white/60">
+            Provider API dan metode pembayaran disepakati saat konsultasi.
+          </p>
+        </div>
+
+        <div class="rounded-[1.75rem] border border-white/15 bg-white/[0.04] p-6 sm:rounded-[2rem] sm:p-9">
+          <h3 class="text-base font-semibold">Yang tercakup dalam paket</h3>
+          <ul class="mt-6 grid gap-x-6 gap-y-4 text-sm leading-6 text-white/85 sm:grid-cols-2">
+            <li class="flex gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-[#c8ef75]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>Website SMM panel</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-[#c8ef75]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>Integrasi multi API service</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-[#c8ef75]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>Multi pembayaran bank dan crypto</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-[#c8ef75]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>Domain .com</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-[#c8ef75]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>Server VPS atau shared hosting</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-[#c8ef75]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>Free maintenance 6 bulan</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-[#c8ef75]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>Free bug 6 bulan</span>
+            </li>
+            <li class="flex gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-[#c8ef75]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <span>Laravel, React, Astro, dan Tailwind CSS</span>
+            </li>
+          </ul>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 inline-flex min-h-14 w-full items-center justify-center rounded-full bg-[#c8ef75] px-7 text-sm font-semibold text-[#17251e] transition hover:bg-[#d8f59b] sm:w-auto"
+          >
+            Konsultasi via WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cara mulai -->
+    <section
+      class="px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
+      aria-labelledby="steps-title"
+    >
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold tracking-[0.16em] text-[#557428] uppercase">Cara mulai</p>
+          <h2
+            id="steps-title"
+            class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] text-[#17251e] sm:text-4xl"
+          >
+            Tiga langkah menuju panel Anda.
+          </h2>
+        </div>
+
+        <ol class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-[#17251e]/10 bg-[#17251e]/10 md:grid-cols-3">
+          <li class="bg-white p-6 sm:p-7">
+            <span class="text-sm font-medium tabular-nums text-[#8a958c]">01</span>
+            <h3 class="mt-4 text-base font-semibold text-[#17251e]">Ceritakan kebutuhan panel</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5f6b62]">
+              Provider API yang dipakai dan metode pembayaran bank atau crypto
+              yang diinginkan.
+            </p>
+          </li>
+          <li class="bg-white p-6 sm:p-7">
+            <span class="text-sm font-medium tabular-nums text-[#8a958c]">02</span>
+            <h3 class="mt-4 text-base font-semibold text-[#17251e]">Lingkup disepakati</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5f6b62]">
+              Integrasi, domain, dan server dipastikan sebelum pengerjaan
+              dimulai.
+            </p>
+          </li>
+          <li class="bg-white p-6 sm:p-7">
+            <span class="text-sm font-medium tabular-nums text-[#8a958c]">03</span>
+            <h3 class="mt-4 text-base font-semibold text-[#17251e]">Panel dibangun dan ditayangkan</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5f6b62]">
+              Website dipasang di domain dan server Anda, lalu enam bulan
+              maintenance dan perbaikan bug berjalan sejak itu.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section
+      id="faq"
+      class="scroll-mt-8 border-t border-[#17251e]/[0.07] bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      aria-labelledby="faq-title"
+    >
+      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.16em] text-[#557428] uppercase">Tanya jawab</p>
+          <h2
+            id="faq-title"
+            class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] text-[#17251e] sm:text-4xl"
+          >
+            Pertanyaan tentang paket website SMM.
+          </h2>
+          <p class="mt-4 max-w-sm text-sm leading-7 text-[#5b675e]">
+            Isi paket, integrasi API, pembayaran, domain dan server, serta masa
+            maintenance.
+          </p>
+        </div>
+
+        <div class="divide-y divide-[#17251e]/10 border-y border-[#17251e]/10">
+          {faqs.map((faq) => (
+            <details class="group py-5 sm:py-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-5 marker:hidden">
+                <h3 class="text-base leading-6 font-semibold sm:text-lg">{faq.question}</h3>
+                <span
+                  class="grid size-8 shrink-0 place-items-center rounded-full border border-[#17251e]/15 text-[#526057] transition group-open:rotate-45 group-open:bg-[#c8ef75] group-open:text-[#17251e]"
+                  aria-hidden="true"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="max-w-2xl pt-3 pr-10 text-sm leading-7 text-[#5b675e] sm:text-base">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section
+      id="kontak"
+      class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28"
+      aria-labelledby="contact-title"
+    >
+      <div
+        class="mx-auto max-w-7xl rounded-[1.75rem] border border-[#17251e]/10 bg-white px-6 py-10 sm:rounded-[2rem] sm:px-10 sm:py-12 lg:px-14 lg:py-14"
+      >
+        <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold tracking-[0.16em] text-[#557428] uppercase">Hubungi kami</p>
+            <h2
+              id="contact-title"
+              class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] text-[#17251e] sm:text-4xl"
+            >
+              Sebutkan provider dan pembayaran yang Anda butuhkan.
+            </h2>
+            <p class="mt-4 text-sm leading-7 text-[#5b675e] sm:text-base">
+              Dari situ kami susun lingkup integrasinya. Konsultasi awal tidak
+              dikenakan biaya.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-14 items-center justify-center rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white transition hover:bg-[#2a4032]"
+            >
+              Chat WhatsApp
+            </a>
+            <a
+              href={emailUrl}
+              class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#17251e]/20 px-7 text-sm font-semibold text-[#17251e] transition hover:border-[#17251e]/50"
+            >
+              Kirim email
+            </a>
+          </div>
+        </div>
+
+        <dl class="mt-10 grid gap-6 border-t border-[#17251e]/10 pt-8 sm:grid-cols-3">
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.14em] text-[#758078] uppercase">WhatsApp</dt>
+            <dd class="mt-2 text-sm font-semibold">{whatsappDisplay}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.14em] text-[#758078] uppercase">Email</dt>
+            <dd class="mt-2 text-sm font-semibold break-all">{email}</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] font-semibold tracking-[0.14em] text-[#758078] uppercase">Waktu balasan</dt>
+            <dd class="mt-2 text-sm font-semibold">Hari kerja</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

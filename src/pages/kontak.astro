@@ -1,20 +1,529 @@
 ---
+import { getImage } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import responsivePreview from "../assets/images/landing-page-preview.webp";
 import Footer from "../components/Footer.astro";
 import Navbar from "../components/Navbar.astro";
+import TopBar from "../components/TopBar.astro";
 import "../styles/global.css";
+
+const whatsappNumber = "6282221584446";
+const whatsappDisplay = "+62 822-2158-4446";
+const email = "hai@bangunkode.com";
+const whatsappBase = `https://wa.me/${whatsappNumber}`;
+const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(
+  "Halo Bangunkode, saya ingin konsultasi pembuatan website.",
+)}`;
+const emailUrl = `mailto:${email}?subject=${encodeURIComponent(
+  "Konsultasi pembuatan website",
+)}`;
+
+const title = "Kontak Bangunkode — Konsultasi Website Gratis";
+const description = `Hubungi Bangunkode untuk konsultasi website gratis via WhatsApp ${whatsappDisplay} atau email ${email}. Tanpa komitmen, balasan hari kerja.`;
+
+const socialImage = await getImage({
+  src: responsivePreview,
+  width: 1200,
+  height: 630,
+  fit: "contain",
+  background: "#e7eaf6",
+  format: "jpeg",
+  quality: 80,
+});
+
+const steps = [
+  {
+    number: "01",
+    title: "Kirim pesan",
+    description:
+      "Tulis kebutuhan Anda lewat WhatsApp atau email. Cukup jelaskan tujuan website dan tenggat yang Anda miliki.",
+  },
+  {
+    number: "02",
+    title: "Diskusi kebutuhan",
+    description:
+      "Kami menanyakan detail penting: audiens, fitur, materi konten, dan anggaran, lalu menyusun rekomendasi yang sesuai.",
+  },
+  {
+    number: "03",
+    title: "Rencana dan estimasi",
+    description:
+      "Anda menerima lingkup pekerjaan, estimasi biaya, dan jadwal yang jelas sebelum proyek dimulai.",
+  },
+];
+
+const services = [
+  {
+    label: "Untuk bisnis",
+    name: "Website company profile",
+    description: "Profil usaha, layanan, dan informasi kontak dalam satu website yang rapi.",
+    href: "/#layanan",
+    linkText: "Lihat jenis layanan",
+  },
+  {
+    label: "Untuk campaign",
+    name: "Landing page",
+    description: "Halaman fokus untuk satu penawaran, mulai Rp550.000 termasuk domain tahun pertama.",
+    href: "/jasa-landing-page/",
+    linkText: "Lihat paket landing page",
+  },
+  {
+    label: "Untuk alur khusus",
+    name: "Custom plugin WordPress",
+    description: "Fitur tambahan WordPress atau WooCommerce sesuai proses bisnis Anda.",
+    href: "/jasa-custom-plugin-wordpress/",
+    linkText: "Lihat jasa custom plugin",
+  },
+  {
+    label: "Referensi",
+    name: "Portofolio proyek",
+    description: "Sebelas website yang sudah dikerjakan untuk berbagai bidang usaha.",
+    href: "/portofolio/",
+    linkText: "Jelajahi portofolio",
+  },
+];
+
+const preparation = [
+  "Tujuan utama website dan target pengunjungnya.",
+  "Contoh website yang Anda sukai sebagai referensi.",
+  "Materi konten yang sudah tersedia: teks, foto, dan logo.",
+  "Perkiraan waktu peluncuran dan anggaran yang disiapkan.",
+];
+
+const faqs = [
+  {
+    question: "Berapa lama pesan saya akan dibalas?",
+    answer:
+      "Pesan WhatsApp dan email dibalas pada hari kerja. Untuk respons tercepat, gunakan WhatsApp di +62 822-2158-4446.",
+  },
+  {
+    question: "Apakah konsultasi dikenakan biaya?",
+    answer:
+      "Tidak. Diskusi awal, rekomendasi jenis website, dan estimasi biaya tidak dikenakan biaya. Anda juga tidak berkewajiban melanjutkan proyek setelah konsultasi.",
+  },
+  {
+    question: "Informasi apa yang sebaiknya saya siapkan?",
+    answer:
+      "Cukup jelaskan tujuan website, contoh referensi yang Anda sukai, materi konten yang sudah ada, serta perkiraan waktu dan anggaran. Jika belum lengkap, kami bantu menyusunnya saat diskusi.",
+  },
+  {
+    question: "Apakah bisa bekerja sama dari luar kota?",
+    answer:
+      "Ya. Diskusi, revisi, dan serah terima proyek dilakukan secara online, sehingga klien dari berbagai kota di Indonesia dapat bekerja sama tanpa perlu bertemu langsung.",
+  },
+  {
+    question: "Layanan apa saja yang bisa didiskusikan?",
+    answer:
+      "Website company profile, toko online, landing page, website personal atau portofolio, serta custom plugin WordPress dan WooCommerce. Kirim kebutuhan Anda agar kami bisa menyarankan opsi yang paling sesuai.",
+  },
+];
+
+const organizationSchema = {
+  email,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: "+6282221584446",
+      email,
+      areaServed: "ID",
+      availableLanguage: ["id", "en"],
+    },
+  ],
+};
+
+const schemaNodes = [
+  {
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+];
 ---
 
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, follow" />
-    <title>Kontak | Jasa Website</title>
-  </head>
-  <body class="text-[#17251e] antialiased">
+<BaseLayout
+  title={title}
+  description={description}
+  pageType="ContactPage"
+  ogImage={socialImage.src}
+  ogImageAlt="Contoh tampilan website responsif pada tablet dan ponsel"
+  ogImageType="image/jpeg"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  organization={organizationSchema}
+  schemaNodes={schemaNodes}
+>
+    <TopBar
+      message="Konsultasi website gratis, tanpa komitmen"
+      href={whatsappUrl}
+      linkLabel="Chat WhatsApp"
+      external
+    />
     <Navbar />
-    <main id="hero-title" class="min-h-[55vh]"></main>
-    <Footer description="Jasa pembuatan website profesional untuk bisnis Indonesia." />
-  </body>
-</html>
+
+    <main>
+      <section class="overflow-hidden" aria-labelledby="hero-title">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-16 lg:px-12 lg:pb-24 lg:pt-20">
+          <div class="max-w-2xl">
+            <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#17251e]/10 bg-white px-3.5 py-2 text-xs font-semibold tracking-wide text-[#526057] sm:text-sm">
+              <span class="size-2 rounded-full bg-[#8db949]" aria-hidden="true"></span>
+              KONTAK DAN KONSULTASI
+            </p>
+            <h1
+              id="hero-title"
+              class="text-[clamp(2.6rem,6.1vw,5.25rem)] leading-[1.04] font-semibold tracking-[-0.065em] text-[#17251e]"
+            >
+              Konsultasi website gratis: mari bicarakan website Anda.
+            </h1>
+            <p class="mt-6 max-w-xl text-base leading-7 text-[#5d6a61] sm:text-lg sm:leading-8">
+              Konsultasi website di Bangunkode gratis dan tanpa komitmen. Hubungi kami lewat WhatsApp {whatsappDisplay} atau email {email}; pesan dibalas pada hari kerja. Kami bantu menentukan jenis website, struktur halaman, dan langkah berikutnya.
+            </p>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2a4032]"
+              >
+                Chat WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={emailUrl}
+                class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-[#17251e]/15 bg-white/70 px-7 text-sm font-semibold text-[#17251e] transition hover:border-[#17251e]/40 hover:bg-white"
+              >
+                Kirim email
+              </a>
+            </div>
+
+            <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-xs font-medium text-[#526057] sm:text-sm">
+              <li class="flex items-center gap-2"><span class="text-[#729c38]" aria-hidden="true">✓</span>Konsultasi gratis</li>
+              <li class="flex items-center gap-2"><span class="text-[#729c38]" aria-hidden="true">✓</span>Tanpa komitmen</li>
+              <li class="flex items-center gap-2"><span class="text-[#729c38]" aria-hidden="true">✓</span>Balasan pada hari kerja</li>
+            </ul>
+          </div>
+
+          <div class="relative mx-auto w-full max-w-[560px] lg:ml-auto">
+            <div class="rounded-[1.75rem] border border-[#17251e]/10 bg-white p-5 shadow-[0_30px_90px_-55px_rgba(23,37,30,0.45)] sm:rounded-[2rem] sm:p-7">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-[11px] font-bold tracking-[0.18em] text-[#557428] uppercase">Kanal resmi</p>
+                  <h2 class="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">Hubungi langsung</h2>
+                </div>
+                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eef5df] text-lg text-[#52762c]" aria-hidden="true">✳</span>
+              </div>
+
+              <div class="mt-6 grid gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex items-center gap-4 rounded-2xl border border-[#17251e]/10 p-4 transition hover:border-[#8db949]/70 hover:bg-[#f8f9f5]"
+                >
+                  <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eef5df] text-[#52762c]" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="size-5">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+                    </svg>
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-[11px] font-semibold tracking-[0.14em] text-[#557428] uppercase">WhatsApp</span>
+                    <span class="mt-1 block text-base font-semibold text-[#17251e]">{whatsappDisplay}</span>
+                    <span class="mt-0.5 block text-xs text-[#5f6b62]">Respons tercepat untuk pertanyaan awal</span>
+                  </span>
+                  <span class="ml-auto text-[#526057] transition group-hover:translate-x-0.5 group-hover:text-[#17251e]" aria-hidden="true">↗</span>
+                </a>
+
+                <a
+                  href={emailUrl}
+                  class="group flex items-center gap-4 rounded-2xl border border-[#17251e]/10 p-4 transition hover:border-[#8db949]/70 hover:bg-[#f8f9f5]"
+                >
+                  <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#eef5df] text-[#52762c]" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" class="size-5">
+                      <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.6" />
+                      <path d="m4 7.5 8 5.5 8-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-[11px] font-semibold tracking-[0.14em] text-[#557428] uppercase">Email</span>
+                    <span class="mt-1 block break-all text-base font-semibold text-[#17251e]">{email}</span>
+                    <span class="mt-0.5 block text-xs text-[#5f6b62]">Cocok untuk brief dan dokumen</span>
+                  </span>
+                  <span class="ml-auto text-[#526057] transition group-hover:translate-x-0.5 group-hover:text-[#17251e]" aria-hidden="true">↗</span>
+                </a>
+              </div>
+
+              <p class="mt-5 border-t border-[#17251e]/10 pt-5 text-xs leading-6 text-[#5f6b62]">
+                Kami bekerja secara online dengan klien dari berbagai kota di Indonesia. Kirim pesan kapan saja, kami balas pada hari kerja.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" class="scroll-mt-8 bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="form-title">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+          <div class="lg:pt-2">
+            <p class="text-xs font-bold tracking-[0.18em] text-[#557428] uppercase">FORM KONSULTASI</p>
+            <h2 id="form-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl">
+              Ceritakan kebutuhan Anda dalam satu pesan.
+            </h2>
+            <p class="mt-5 max-w-md text-sm leading-7 text-[#5b675e] sm:text-base">
+              Isi kolom singkat di samping, lalu kirim lewat WhatsApp. Pesan akan tersusun otomatis sehingga diskusi bisa langsung dimulai.
+            </p>
+
+            <div class="mt-8 rounded-2xl border border-[#17251e]/10 bg-[#f8f9f5] p-5 sm:p-6">
+              <h3 class="text-sm font-semibold">Agar diskusi lebih cepat</h3>
+              <ul class="mt-3 space-y-2.5 text-sm leading-6 text-[#526057]">
+                {preparation.map((item) => (
+                  <li class="flex gap-3">
+                    <span class="mt-0.5 text-[#729c38]" aria-hidden="true">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <p class="mt-6 text-sm leading-7 text-[#5b675e]">
+              Lebih nyaman lewat email? Kirim brief ke
+              <a class="font-semibold text-[#17251e] underline decoration-[#8db949] decoration-2 underline-offset-4 hover:text-[#52762c]" href={emailUrl}>{email}</a>.
+            </p>
+          </div>
+
+          <div class="rounded-[1.75rem] border border-[#17251e]/10 bg-[#f8f9f5] p-5 shadow-[0_24px_70px_-52px_rgba(23,37,30,0.45)] sm:rounded-[2rem] sm:p-8">
+            <form id="contact-form" action={whatsappBase} method="get" class="grid gap-5">
+              <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <label for="nama" class="block text-sm font-semibold text-[#17251e]">Nama</label>
+                  <input
+                    id="nama"
+                    name="nama"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="Nama Anda"
+                    class="mt-2 w-full rounded-xl border border-[#17251e]/15 bg-white px-4 py-3 text-sm text-[#17251e] transition placeholder:text-[#626e66] focus:border-[#6b8f34] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="kontak" class="block text-sm font-semibold text-[#17251e]">WhatsApp atau email</label>
+                  <input
+                    id="kontak"
+                    name="kontak"
+                    type="text"
+                    required
+                    autocomplete="tel"
+                    placeholder="08xx xxxx xxxx"
+                    class="mt-2 w-full rounded-xl border border-[#17251e]/15 bg-white px-4 py-3 text-sm text-[#17251e] transition placeholder:text-[#626e66] focus:border-[#6b8f34] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="kebutuhan" class="block text-sm font-semibold text-[#17251e]">Jenis kebutuhan</label>
+                <div class="relative mt-2">
+                  <select
+                    id="kebutuhan"
+                    name="kebutuhan"
+                    class="w-full appearance-none rounded-xl border border-[#17251e]/15 bg-white px-4 py-3 pr-11 text-sm text-[#17251e] transition focus:border-[#6b8f34] focus:outline-none"
+                  >
+                    <option>Website company profile</option>
+                    <option>Website toko online</option>
+                    <option>Landing page</option>
+                    <option>Custom plugin WordPress</option>
+                    <option>Website personal atau portofolio</option>
+                    <option>Belum yakin, butuh arahan</option>
+                  </select>
+                  <svg viewBox="0 0 16 16" fill="none" class="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-[#526057]" aria-hidden="true">
+                    <path d="m3.5 6 4.5 4 4.5-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <div>
+                <label for="pesan" class="block text-sm font-semibold text-[#17251e]">Ceritakan kebutuhan Anda</label>
+                <textarea
+                  id="pesan"
+                  name="pesan"
+                  rows="5"
+                  required
+                  placeholder="Contoh: butuh website company profile 5 halaman, sudah punya domain, target selesai bulan depan."
+                  class="mt-2 w-full resize-y rounded-xl border border-[#17251e]/15 bg-white px-4 py-3 text-sm leading-6 text-[#17251e] transition placeholder:text-[#626e66] focus:border-[#6b8f34] focus:outline-none"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button
+                  type="submit"
+                  class="inline-flex min-h-13 items-center justify-center gap-3 rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2a4032]"
+                >
+                  Kirim lewat WhatsApp <span aria-hidden="true">↗</span>
+                </button>
+                <a
+                  href={emailUrl}
+                  class="inline-flex min-h-13 items-center justify-center rounded-full border border-[#17251e]/15 bg-white px-6 text-sm font-semibold text-[#17251e] transition hover:border-[#17251e]/40"
+                >
+                  Kirim lewat email
+                </a>
+              </div>
+
+              <p id="form-status" role="status" aria-live="polite" class="text-xs leading-6 text-[#5f6b62]">
+                Pesan tidak disimpan di server ini. Data hanya digunakan untuk membalas kebutuhan Anda.
+              </p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="proses" class="scroll-mt-8 bg-[#17251e] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="process-title">
+        <div class="mx-auto max-w-7xl">
+          <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold tracking-[0.18em] text-[#c8ef75] uppercase">SETELAH ANDA MENGHUBUNGI</p>
+              <h2 id="process-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
+                Proses yang jelas, tanpa langkah yang membingungkan.
+              </h2>
+            </div>
+            <p class="max-w-sm text-sm leading-7 text-white/65 sm:text-base">
+              Setiap tahap punya hasil yang bisa Anda tinjau sebelum lanjut ke tahap berikutnya.
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-4 md:grid-cols-3">
+            {steps.map((step) => (
+              <article class="rounded-2xl border border-white/15 bg-white/[0.03] p-6 transition hover:border-[#c8ef75]/60 sm:p-7">
+                <span class="grid size-11 place-items-center rounded-full bg-[#c8ef75] text-sm font-semibold text-[#17251e]">{step.number}</span>
+                <h3 class="mt-6 text-xl font-semibold tracking-tight">{step.title}</h3>
+                <p class="mt-3 text-sm leading-7 text-white/65">{step.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="layanan" class="scroll-mt-8 bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="services-title">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold tracking-[0.18em] text-[#557428] uppercase">YANG BISA DIDISKUSIKAN</p>
+            <h2 id="services-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl">
+              Tidak yakin butuh website seperti apa?
+            </h2>
+            <p class="mt-4 text-sm leading-7 text-[#5b675e] sm:text-base">
+              Mulai dari kebutuhan yang paling dekat dengan kondisi bisnis Anda. Kami akan membantu memilih bentuk website yang sesuai.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((service) => (
+              <article class="group flex flex-col rounded-2xl border border-[#17251e]/[0.09] bg-[#f8f9f5] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#8db949]/70 hover:bg-white hover:shadow-[0_16px_40px_-24px_rgba(23,37,30,0.25)]">
+                <span class="w-fit rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[#5f6b62] group-hover:bg-[#eef5df] group-hover:text-[#52762c]">{service.label}</span>
+                <h3 class="mt-6 text-lg font-semibold tracking-tight">{service.name}</h3>
+                <p class="mt-2 text-sm leading-6 text-[#5f6b62]">{service.description}</p>
+                <a class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-[#52762c] hover:text-[#17251e]" href={service.href}>
+                  {service.linkText} <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="faq-title">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+          <div>
+            <p class="text-xs font-bold tracking-[0.18em] text-[#557428] uppercase">TANYA JAWAB</p>
+            <h2 id="faq-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl">
+              Sebelum Anda mengirim pesan.
+            </h2>
+            <p class="mt-4 max-w-sm text-sm leading-7 text-[#5b675e]">
+              Jawaban singkat soal respons, biaya konsultasi, dan cara bekerja sama.
+            </p>
+          </div>
+          <div class="divide-y divide-[#17251e]/10 border-y border-[#17251e]/10">
+            {faqs.map((faq) => (
+              <details class="group py-5 sm:py-6">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-semibold leading-6 marker:hidden sm:text-lg">
+                  <h3 class="text-base font-semibold leading-6 sm:text-lg">{faq.question}</h3>
+                  <span class="grid size-8 shrink-0 place-items-center rounded-full border border-[#17251e]/15 text-[#526057] transition group-open:rotate-45 group-open:bg-[#c8ef75] group-open:text-[#17251e]" aria-hidden="true">+</span>
+                </summary>
+                <p class="max-w-2xl pt-3 pr-10 text-sm leading-7 text-[#5b675e] sm:text-base">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12 lg:pb-28" aria-labelledby="next-step-title">
+        <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] bg-[#c8ef75] px-6 py-10 sm:rounded-[2rem] sm:px-10 sm:py-14 lg:px-16 lg:py-16">
+          <div class="absolute -top-24 -right-12 size-64 rounded-full border-[40px] border-[#17251e]/[0.05] sm:-top-36 sm:-right-5 sm:size-96 sm:border-[60px]" aria-hidden="true"></div>
+          <div class="relative flex flex-col justify-between gap-8 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="text-xs font-bold tracking-[0.18em] text-[#435c24] uppercase">LANGKAH BERIKUTNYA</p>
+              <h2 id="next-step-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.05em] text-[#17251e] sm:text-4xl lg:text-5xl">
+                Satu pesan singkat, diskusi bisa dimulai.
+              </h2>
+              <p class="mt-4 max-w-xl text-sm leading-7 text-[#43543c] sm:text-base">
+                WhatsApp {whatsappDisplay} atau email {email}. Konsultasi awal gratis dan tanpa komitmen.
+              </p>
+            </div>
+            <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2a4032]"
+              >
+                Chat WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href={emailUrl}
+                class="inline-flex min-h-14 items-center justify-center rounded-full border border-[#17251e]/25 px-7 text-sm font-semibold text-[#17251e] transition hover:border-[#17251e]/60 hover:bg-white/40"
+              >
+                Kirim email
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer description="Bangunkode membangun website dan aplikasi untuk bisnis Indonesia." />
+
+    <script>
+      const form = document.querySelector("#contact-form");
+      const status = document.querySelector("#form-status");
+
+      form?.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const data = new FormData(form);
+        const nama = String(data.get("nama") ?? "").trim();
+        const kontak = String(data.get("kontak") ?? "").trim();
+        const kebutuhan = String(data.get("kebutuhan") ?? "").trim();
+        const pesan = String(data.get("pesan") ?? "").trim();
+
+        if (!nama || !kontak || !kebutuhan || !pesan) {
+          if (status) {
+            status.textContent = "Lengkapi nama, kontak, jenis kebutuhan, dan pesan terlebih dahulu.";
+          }
+          return;
+        }
+
+        const message = [
+          `Halo Bangunkode, saya ${nama}.`,
+          `Kebutuhan: ${kebutuhan}.`,
+          pesan,
+          `Kontak saya: ${kontak}`,
+          "Pesan dikirim dari halaman kontak bangunkode.com",
+        ].join("\n\n");
+
+        const url = `https://wa.me/6282221584446?text=${encodeURIComponent(message)}`;
+        if (status) {
+          status.textContent = "Membuka WhatsApp dengan pesan yang sudah terisi.";
+        }
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    </script>
+</BaseLayout>

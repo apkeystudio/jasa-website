@@ -1,14 +1,25 @@
 ---
 ---
 
-<header class="relative z-10 border-b border-[#17251e]/[0.07] bg-[#f8f9f5]">
+<header
+  id="site-header"
+  data-scrolled="false"
+  class="sticky top-0 z-50 border-b border-[#17251e]/[0.07] bg-[#f8f9f5] transition-[background-color,border-color,box-shadow] duration-300 data-[scrolled=true]:border-[#17251e]/10 data-[scrolled=true]:bg-[#f8f9f5]/90 data-[scrolled=true]:shadow-[0_18px_44px_-34px_rgba(23,37,30,0.6)] supports-[backdrop-filter]:data-[scrolled=true]:backdrop-blur-md"
+>
   <nav
-    class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-12"
+    class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 sm:py-3.5 lg:px-12"
     aria-label="Navigasi utama"
   >
-    <a href="/" class="flex items-center gap-2.5" aria-label="Jasa Website - halaman utama">
-      <span class="grid size-10 place-items-center rounded-xl bg-[#17251e] text-sm font-bold text-[#c8ef75]">JW</span>
-      <span class="text-base font-bold tracking-tight">jasa<span class="text-[#6b8f34]">website</span></span>
+    <a href="/" class="flex shrink-0 items-center" aria-label="Bangunkode - halaman utama">
+      <img
+        src="/img/logo/logo.webp"
+        alt="Bangunkode - jasa pembuatan website & aplikasi"
+        width="720"
+        height="240"
+        fetchpriority="high"
+        decoding="async"
+        class="h-12 w-auto sm:h-14"
+      />
     </a>
 
     <div class="hidden items-center gap-8 text-sm font-medium text-[#526057] md:flex">
@@ -25,11 +36,11 @@
           <div class="grid gap-1 rounded-2xl border border-[#17251e]/10 bg-white p-2 shadow-xl">
             <a class="rounded-xl px-4 py-3 transition hover:bg-[#f3f5ef] hover:text-[#17251e]" href="/jasa-custom-plugin-wordpress/">Custom Plugin WordPress</a>
             <a class="rounded-xl px-4 py-3 transition hover:bg-[#f3f5ef] hover:text-[#17251e]" href="/jasa-landing-page/">Landing Page</a>
+            <a class="rounded-xl px-4 py-3 transition hover:bg-[#f3f5ef] hover:text-[#17251e]" href="/jasa-pembuatan-website-smm/">Website SMM</a>
           </div>
         </div>
       </details>
-      <a class="transition hover:text-[#17251e]" href="/tentang-kami/">Tentang Kami</a>
-      <a class="rounded-full bg-[#17251e] px-5 py-3 text-white transition hover:bg-[#2a4032]" href="/kontak/">Kontak</a>
+      <a class="rounded-full bg-[#17251e] px-5 py-3 text-white transition hover:bg-[#2a4032]" href="/kontak/">Kontak Kami</a>
     </div>
 
     <details class="relative md:hidden">
@@ -54,11 +65,24 @@
           <div class="grid gap-1 pb-1 pl-3">
             <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="/jasa-custom-plugin-wordpress/">Custom Plugin WordPress</a>
             <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="/jasa-landing-page/">Landing Page</a>
+            <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="/jasa-pembuatan-website-smm/">Website SMM</a>
           </div>
         </details>
-        <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="/tentang-kami/">Tentang Kami</a>
-        <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="/kontak/">Kontak</a>
+        <a class="rounded-xl px-4 py-3 hover:bg-[#f3f5ef]" href="/kontak/">Kontak Kami</a>
       </div>
     </details>
   </nav>
 </header>
+
+<script>
+  const header = document.getElementById("site-header");
+
+  if (header) {
+    const syncScrollState = () => {
+      header.dataset.scrolled = window.scrollY > 8 ? "true" : "false";
+    };
+
+    syncScrollState();
+    window.addEventListener("scroll", syncScrollState, { passive: true });
+  }
+</script>
