@@ -51,6 +51,7 @@ export const GET: APIRoute = () => {
   ];
 
   if (site) {
+    lines.push(`Sitemap: ${new URL("sitemap.xml", site).toString()}`);
     lines.push(`Sitemap: ${new URL("sitemap-index.xml", site).toString()}`);
   }
 
