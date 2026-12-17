@@ -5,6 +5,7 @@ const pages = [
   { path: "/jasa-landing-page/", changefreq: "weekly", priority: "0.9" },
   { path: "/jasa-pembuatan-website-smm/", changefreq: "weekly", priority: "0.9" },
   { path: "/jasa-custom-plugin-wordpress/", changefreq: "weekly", priority: "0.9" },
+  { path: "/custom-web/", changefreq: "weekly", priority: "0.9" },
   { path: "/portofolio/", changefreq: "monthly", priority: "0.8" },
   { path: "/tentang-kami/", changefreq: "monthly", priority: "0.7" },
   { path: "/kontak/", changefreq: "monthly", priority: "0.7" },

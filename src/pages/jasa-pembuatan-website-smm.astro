@@ -5,9 +5,10 @@ import Navbar from "../components/Navbar.astro";
 import TopBar from "../components/TopBar.astro";
 import "../styles/global.css";
 
-const title = "Jasa Pembuatan Website SMM Rp1.500.000 | Bangunkode";
+const title =
+  "Jasa Pembuatan Website SMM Panel Murah & Siap Pakai (Multi API) | Bangunkode";
 const description =
-  "Jasa pembuatan website SMM dengan multi API service dan multi pembayaran bank dan crypto. Teknologi Laravel, React, Astro, dan Tailwind. Harga Rp1.500.000 termasuk domain .com, server VPS/shared hosting, free maintenance 6 bulan, dan free bug 6 bulan.";
+  "Jasa pembuatan website SMM Panel profesional mulai Rp1.500.000. Fitur lengkap Multi API Service, pembayaran otomatis Bank & Crypto, gratis domain .com, server VPS/Hosting, serta garansi maintenance 6 bulan.";
 
 const whatsappNumber = "6282221584446";
 const whatsappDisplay = "+62 822-2158-4446";
@@ -55,7 +56,13 @@ const schemaNodes = [
   {
     "@type": "Service",
     ...(serviceId && { "@id": serviceId }),
-    name: "Jasa Pembuatan Website SMM",
+    name: "Jasa Pembuatan Website SMM Panel",
+    alternateName: [
+      "Jasa Bikin Website SMM Panel",
+      "Jasa Pembuatan Web SMM Murah",
+      "Jasa Pembuatan Panel SMM Multi API",
+    ],
+    serviceType: "Pembuatan Website SMM Panel",
     description,
     provider: { "@id": new URL("#organization", Astro.site!).toString() },
     areaServed: { "@type": "Country", name: "Indonesia" },

@@ -1,0 +1,394 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Footer from "../components/Footer.astro";
+import Navbar from "../components/Navbar.astro";
+import TopBar from "../components/TopBar.astro";
+import "../styles/global.css";
+
+const title = "Jasa Pembuatan Website Custom Mulai Rp6 Jutaan | Bangunkode";
+const description =
+  "Jasa pembuatan website custom sesuai request dengan teknologi terbaru, email custom perusahaan, domain .com, VPS standar, serta Free Bug & Maintenance 6 bulan. Harga mulai Rp6 jutaan menyesuaikan fitur.";
+
+const serviceId = Astro.site
+  ? new URL("#custom-web-service", Astro.site).toString()
+  : undefined;
+
+const faqs = [
+  {
+    question: "Berapa biaya pembuatan website custom?",
+    answer:
+      "Harga mulai dari Rp6 jutaan dan menyesuaikan kompleksitas fitur, desain, serta integrasi sistem yang Anda butuhkan.",
+  },
+  {
+    question: "Apa saja yang sudah termasuk dalam paket mulai Rp6 jutaan?",
+    answer:
+      "Paket sudah termasuk pengembangan website custom sesuai request, domain .com, server VPS standar, setup email custom perusahaan, serta Free Bug dan Maintenance selama 6 bulan.",
+  },
+  {
+    question: "Teknologi apa yang digunakan untuk website custom?",
+    answer:
+      "Kami menggunakan teknologi web modern dan terbaru (seperti Astro, React, Next.js, Laravel, dan Tailwind CSS) yang dipilih menyesuaikan kebutuhan performa, keamanan, dan skalabilitas bisnis Anda.",
+  },
+  {
+    question: "Apakah saya bisa meminta fitur khusus di luar template?",
+    answer:
+      "Ya. Website custom dibangun dari nol sesuai alur bisnis dan kebutuhan spesifik perusahaan Anda—mulai dari sistem reservasi, dashboard internal, portal klien, hingga integrasi API pihak ketiga.",
+  },
+  {
+    question: "Bagaimana cakupan Free Bug dan Maintenance 6 bulan?",
+    answer:
+      "Selama 6 bulan setelah website live, kami menanggung perbaikan bug teknis, pemantauan stabilitas server VPS, serta bantuan pemeliharaan rutin tanpa biaya tambahan.",
+  },
+];
+
+const schemaNodes = [
+  {
+    "@type": "Service",
+    ...(serviceId && { "@id": serviceId }),
+    name: "Jasa Pembuatan Website Custom",
+    description,
+    provider: { "@id": new URL("#organization", Astro.site!).toString() },
+    areaServed: { "@type": "Country", name: "Indonesia" },
+    offers: {
+      "@type": "Offer",
+      price: 6000000,
+      priceCurrency: "IDR",
+      description:
+        "Pembuatan website custom sesuai request, teknologi terbaru, email custom perusahaan, domain .com, VPS standar, serta Free Bug & Maintenance 6 bulan.",
+    },
+  },
+  {
+    "@type": "FAQPage",
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  schemaNodes={schemaNodes}
+>
+  <TopBar
+    message="Website Custom Sesuai Request — Mulai Rp6 Jutaan (Termasuk Domain .com & VPS)"
+    href="#paket"
+    linkLabel="Lihat rincian"
+  />
+  <Navbar />
+
+  <main>
+    <!-- Hero Section -->
+    <section class="overflow-hidden" aria-labelledby="hero-title">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-12 lg:pb-24 lg:pt-20">
+        <div class="max-w-2xl">
+          <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-[#17251e]/10 bg-white px-3.5 py-2 text-xs font-semibold tracking-wide text-[#526057] sm:text-sm">
+            <span class="size-2 rounded-full bg-[#8db949]" aria-hidden="true"></span>
+            JASA PEMBUATAN WEBSITE CUSTOM
+          </p>
+          <h1
+            id="hero-title"
+            class="text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[1.05] font-semibold tracking-[-0.06em] text-[#17251e]"
+          >
+            Website custom sesuai request, mulai Rp6 jutaan.
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-[#5d6a61] sm:text-lg sm:leading-8">
+            Bangun sistem dan tampilan web yang dirancang khusus mengikuti alur bisnis Anda dengan <strong class="font-semibold text-[#17251e]">teknologi terbaru</strong>. Sudah termasuk <strong class="font-semibold text-[#17251e]">email custom perusahaan</strong>, domain <code class="rounded bg-[#eef5df] px-1.5 py-0.5 text-sm font-semibold text-[#3f5e20]">.com</code>, server <strong class="font-semibold text-[#17251e]">VPS standar</strong>, serta <strong class="font-semibold text-[#17251e]">Free Bug &amp; Maintenance 6 bulan</strong>.
+          </p>
+
+          <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a
+              href="/kontak"
+              class="inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#2a4032]"
+            >
+              Konsultasi Proyek Custom <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#paket"
+              class="inline-flex min-h-13 items-center justify-center rounded-full border border-[#17251e]/15 bg-white/70 px-7 text-sm font-semibold text-[#17251e] transition hover:border-[#17251e]/40 hover:bg-white"
+            >
+              Lihat Rincian Paket
+            </a>
+          </div>
+
+          <ul class="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-[#17251e]/10 pt-6 text-xs font-medium text-[#526057] sm:text-sm">
+            <li class="flex items-center gap-2">
+              <svg class="size-4 shrink-0 text-[#729c38]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+              </svg>
+              Dibangun Sesuai Request
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="size-4 shrink-0 text-[#729c38]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+              </svg>
+              Email Custom Perusahaan
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="size-4 shrink-0 text-[#729c38]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+              </svg>
+              Free Bug &amp; Maintenance 6 Bulan
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hero Visual Mockup (Custom SVG Illustration) -->
+        <div class="relative mx-auto w-full max-w-[610px] lg:ml-auto">
+          <div class="relative overflow-hidden rounded-[1.75rem] border border-white bg-[#e7eaf6] p-3 shadow-lg sm:rounded-[2rem] sm:p-4 sm:shadow-[0_30px_90px_-38px_rgba(23,37,30,0.3)]">
+            <svg
+              viewBox="0 0 640 480"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-full rounded-[1.2rem] bg-white sm:rounded-[1.45rem]"
+              role="img"
+              aria-label="Ilustrasi arsitektur website custom perusahaan dengan email bisnis dan server VPS"
+            >
+              <rect width="640" height="480" fill="#ffffff" />
+              <rect width="640" height="44" fill="#17251e" />
+              <circle cx="24" cy="22" r="5" fill="#ef4444" />
+              <circle cx="42" cy="22" r="5" fill="#eab308" />
+              <circle cx="60" cy="22" r="5" fill="#22c55e" />
+              <rect x="180" y="13" width="280" height="18" rx="9" fill="#263c31" />
+              <text x="320" y="25" text-anchor="middle" fill="#a7c4b5" font-family="sans-serif" font-size="10" font-weight="600">perusahaan-anda.com</text>
+
+              <!-- Top Architecture Banner -->
+              <rect x="28" y="68" width="584" height="88" rx="14" fill="#f8f9f5" stroke="#17251e" stroke-opacity="0.08" />
+              <text x="50" y="98" fill="#17251e" font-family="sans-serif" font-size="16" font-weight="700">Sistem Web Custom &amp; Terintegrasi</text>
+              <text x="50" y="120" fill="#5d6a61" font-family="sans-serif" font-size="11.5">Dibangun sesuai alur kerja bisnis Anda dengan teknologi web modern</text>
+              <rect x="466" y="88" width="124" height="44" rx="10" fill="#eef5df" />
+              <text x="528" y="108" text-anchor="middle" fill="#3f5e20" font-family="sans-serif" font-size="10" font-weight="700">INFRASTRUKTUR</text>
+              <text x="528" y="123" text-anchor="middle" fill="#17251e" font-family="sans-serif" font-size="11" font-weight="700">Domain .com + VPS</text>
+
+              <!-- Feature Modules Grid -->
+              <rect x="28" y="176" width="182" height="132" rx="14" fill="#ffffff" stroke="#17251e" stroke-opacity="0.1" />
+              <rect x="46" y="194" width="36" height="36" rx="10" fill="#eef5df" />
+              <text x="64" y="217" text-anchor="middle" fill="#3f5e20" font-family="sans-serif" font-size="16" font-weight="700">&lt;/&gt;</text>
+              <text x="46" y="254" fill="#17251e" font-family="sans-serif" font-size="13" font-weight="700">Fitur Custom</text>
+              <text x="46" y="274" fill="#69766d" font-family="sans-serif" font-size="10.5">Modul &amp; alur sistem</text>
+              <text x="46" y="290" fill="#69766d" font-family="sans-serif" font-size="10.5">sesuai request klien</text>
+
+              <rect x="229" y="176" width="182" height="132" rx="14" fill="#ffffff" stroke="#17251e" stroke-opacity="0.1" />
+              <rect x="247" y="194" width="36" height="36" rx="10" fill="#eef5df" />
+              <text x="265" y="217" text-anchor="middle" fill="#3f5e20" font-family="sans-serif" font-size="16" font-weight="700">@</text>
+              <text x="247" y="254" fill="#17251e" font-family="sans-serif" font-size="13" font-weight="700">Email Perusahaan</text>
+              <text x="247" y="274" fill="#69766d" font-family="sans-serif" font-size="10.5">halo@perusahaan.com</text>
+              <text x="247" y="290" fill="#69766d" font-family="sans-serif" font-size="10.5">lebih kredibel &amp; resmi</text>
+
+              <rect x="430" y="176" width="182" height="132" rx="14" fill="#ffffff" stroke="#17251e" stroke-opacity="0.1" />
+              <rect x="448" y="194" width="36" height="36" rx="10" fill="#eef5df" />
+              <text x="466" y="217" text-anchor="middle" fill="#3f5e20" font-family="sans-serif" font-size="15" font-weight="700">✓</text>
+              <text x="448" y="254" fill="#17251e" font-family="sans-serif" font-size="13" font-weight="700">Garansi 6 Bulan</text>
+              <text x="448" y="274" fill="#69766d" font-family="sans-serif" font-size="10.5">Free bug fixing &amp;</text>
+              <text x="448" y="290" fill="#69766d" font-family="sans-serif" font-size="10.5">maintenance berkala</text>
+
+              <!-- Bottom Status Bar -->
+              <rect x="28" y="328" width="584" height="122" rx="14" fill="#17251e" />
+              <text x="52" y="362" fill="#c8ef75" font-family="sans-serif" font-size="11" font-weight="700">ESTIMASI INVESTASI</text>
+              <text x="52" y="394" fill="#ffffff" font-family="sans-serif" font-size="26" font-weight="700">Mulai Rp6.000.000</text>
+              <text x="52" y="420" fill="#a7c4b5" font-family="sans-serif" font-size="11.5">Harga menyesuaikan kompleksitas fitur &amp; kebutuhan integrasi</text>
+              <rect x="454" y="366" width="134" height="44" rx="22" fill="#c8ef75" />
+              <text x="521" y="392" text-anchor="middle" fill="#17251e" font-family="sans-serif" font-size="12" font-weight="700">Siap Online</text>
+            </svg>
+          </div>
+
+          <!-- Floating Badge Bottom Left -->
+          <div class="absolute -bottom-5 left-2 flex items-center gap-3 rounded-2xl border border-[#17251e]/[0.06] bg-white px-4 py-3 shadow-lg sm:-bottom-6 sm:left-7 sm:px-5 sm:py-4">
+            <span class="grid size-10 place-items-center rounded-xl bg-[#eef5df] text-[#52762c]" aria-hidden="true">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </span>
+            <span>
+              <span class="block text-xs font-semibold text-[#17251e] sm:text-sm">Free Bug &amp; Maintenance</span>
+              <span class="mt-0.5 block text-[11px] text-[#758078] sm:text-xs">Perlindungan teknis 6 bulan</span>
+            </span>
+          </div>
+
+          <!-- Floating Badge Top Right -->
+          <div class="absolute -right-2 top-5 rounded-full border border-[#17251e]/[0.06] bg-white px-3.5 py-2 text-xs font-semibold text-[#526057] shadow-md sm:-right-4 sm:top-8 sm:px-4 sm:py-2.5">
+            Domain .com + VPS <span class="ml-1 text-[#729c38]" aria-hidden="true">✓</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keunggulan Section -->
+    <section id="fitur" class="scroll-mt-8 bg-white px-5 py-20 sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="features-title">
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold tracking-[0.18em] text-[#6b8f34] uppercase">KENAPA WEBSITE CUSTOM</p>
+          <h2 id="features-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] text-[#17251e] sm:text-4xl lg:text-5xl">
+            Dibuat khusus untuk kebutuhan bisnis Anda.
+          </h2>
+          <p class="mt-5 text-sm leading-7 text-[#69766d] sm:text-base">
+            Tidak terbatas oleh template kaku. Setiap halaman, alur kerja, dan infrastruktur disiapkan agar bisnis Anda tampil profesional dan siap berkembang.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <article class="flex h-full flex-col rounded-3xl border border-[#17251e]/10 bg-[#f8f9f5] p-7 transition duration-200 hover:-translate-y-0.5 hover:border-[#83b43b]/50 hover:shadow-sm">
+            <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-[#eef5df] text-[#3f5e20]">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#17251e]">Teknologi Terbaru</h3>
+            <p class="mt-3 text-sm leading-6 text-[#5d6a61]">
+              Menggunakan stack modern seperti Astro, React, Laravel, dan Tailwind CSS agar website cepat, aman, dan mudah dikembangkan di masa depan.
+            </p>
+          </article>
+
+          <article class="flex h-full flex-col rounded-3xl border border-[#17251e]/10 bg-[#f8f9f5] p-7 transition duration-200 hover:-translate-y-0.5 hover:border-[#83b43b]/50 hover:shadow-sm">
+            <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-[#eef5df] text-[#3f5e20]">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#17251e]">Email Custom Perusahaan</h3>
+            <p class="mt-3 text-sm leading-6 text-[#5d6a61]">
+              Tingkatkan kepercayaan klien dengan alamat email resmi menggunakan domain perusahaan Anda sendiri (contoh: <span class="font-medium text-[#17251e]">info@perusahaan.com</span>).
+            </p>
+          </article>
+
+          <article class="flex h-full flex-col rounded-3xl border border-[#17251e]/10 bg-[#f8f9f5] p-7 transition duration-200 hover:-translate-y-0.5 hover:border-[#83b43b]/50 hover:shadow-sm">
+            <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-[#eef5df] text-[#3f5e20]">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#17251e]">Pembuatan Sesuai Request</h3>
+            <p class="mt-3 text-sm leading-6 text-[#5d6a61]">
+              Desain antarmuka, struktur halaman, hingga fitur backend dan integrasi API dirancang sepenuhnya mengikuti kebutuhan spesifik bisnis Anda.
+            </p>
+          </article>
+
+          <article class="flex h-full flex-col rounded-3xl border border-[#17251e]/10 bg-[#f8f9f5] p-7 transition duration-200 hover:-translate-y-0.5 hover:border-[#83b43b]/50 hover:shadow-sm">
+            <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-[#eef5df] text-[#3f5e20]">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#17251e]">Free Bug &amp; Maintenance 6 Bulan</h3>
+            <p class="mt-3 text-sm leading-6 text-[#5d6a61]">
+              Dukungan teknis penuh selama 6 bulan setelah rilis untuk perbaikan bug, pemantauan performa, dan pemeliharaan sistem tanpa biaya tambahan.
+            </p>
+          </article>
+
+          <article class="flex h-full flex-col rounded-3xl border border-[#17251e]/10 bg-[#f8f9f5] p-7 transition duration-200 hover:-translate-y-0.5 hover:border-[#83b43b]/50 hover:shadow-sm">
+            <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-[#eef5df] text-[#3f5e20]">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#17251e]">Domain .com + VPS Standar</h3>
+            <p class="mt-3 text-sm leading-6 text-[#5d6a61]">
+              Sudah termasuk pendaftaran domain <code class="font-semibold text-[#17251e]">.com</code> dan konfigurasi server VPS standar yang stabil untuk kebutuhan operasional.
+            </p>
+          </article>
+
+          <article class="flex h-full flex-col rounded-3xl border border-[#17251e]/10 bg-[#f8f9f5] p-7 transition duration-200 hover:-translate-y-0.5 hover:border-[#83b43b]/50 hover:shadow-sm">
+            <div class="mb-5 grid size-12 place-items-center rounded-2xl bg-[#eef5df] text-[#3f5e20]">
+              <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-[#17251e]">Performa Cepat &amp; Siap SEO</h3>
+            <p class="mt-3 text-sm leading-6 text-[#5d6a61]">
+              Struktur kode bersih, responsif di semua perangkat, serta disiapkan dengan fondasi SEO agar bisnis Anda mudah ditemukan di mesin pencari.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paket & Harga Section -->
+    <section id="paket" class="scroll-mt-8 bg-[#17251e] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-28" aria-labelledby="package-title">
+      <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <div>
+          <p class="text-xs font-bold tracking-[0.18em] text-[#c8ef75] uppercase">ESTIMASI HARGA</p>
+          <h2 id="package-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
+            Investasi fleksibel menyesuaikan fitur.
+          </h2>
+          <p class="mt-5 max-w-xl text-sm leading-7 text-white/75 sm:text-base">
+            Diskusikan kebutuhan fitur Anda bersama tim kami. Harga transparan mulai dari Rp6 jutaan sudah mencakup infrastruktur dasar hingga garansi maintenance.
+          </p>
+
+          <div class="mt-8 inline-flex items-baseline gap-2.5 rounded-2xl border border-white/15 bg-white/5 px-6 py-4">
+            <span class="text-sm font-medium text-white/70">Mulai dari</span>
+            <span class="text-3xl font-bold tracking-tight text-[#c8ef75] sm:text-4xl">Rp6.000.000</span>
+          </div>
+          <p class="mt-3 text-xs text-white/60">*Biaya akhir menyesuaikan kompleksitas fitur &amp; integrasi yang diminta.</p>
+        </div>
+
+        <div class="rounded-3xl border border-white/15 bg-white/[0.04] p-7 sm:p-9">
+          <h3 class="text-lg font-semibold text-white">Cakupan Paket Website Custom:</h3>
+          <ul class="mt-6 grid gap-4 text-sm text-white/85 sm:grid-cols-2">
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#c8ef75] text-xs font-bold text-[#17251e]" aria-hidden="true">✓</span>
+              <span>Pengembangan Custom Sesuai Request</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#c8ef75] text-xs font-bold text-[#17251e]" aria-hidden="true">✓</span>
+              <span>Teknologi Web Terbaru &amp; Modern</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#c8ef75] text-xs font-bold text-[#17251e]" aria-hidden="true">✓</span>
+              <span>Setup Email Custom Perusahaan</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#c8ef75] text-xs font-bold text-[#17251e]" aria-hidden="true">✓</span>
+              <span>Gratis Domain <strong>.com</strong> (Tahun Pertama)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#c8ef75] text-xs font-bold text-[#17251e]" aria-hidden="true">✓</span>
+              <span>Server VPS Standar Siap Pakai</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#c8ef75] text-xs font-bold text-[#17251e]" aria-hidden="true">✓</span>
+              <span>Free Bug &amp; Maintenance 6 Bulan</span>
+            </li>
+          </ul>
+
+          <div class="mt-8 border-t border-white/10 pt-6">
+            <a
+              href="/kontak"
+              class="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#c8ef75] px-7 text-sm font-semibold text-[#17251e] transition hover:bg-[#d8f694]"
+            >
+              Diskusikan Fitur &amp; Minta Penawaran <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="scroll-mt-8 px-5 py-20 sm:px-8 sm:py-24 lg:px-12" aria-labelledby="faq-title">
+      <div class="mx-auto max-w-4xl">
+        <div class="text-center">
+          <p class="text-xs font-bold tracking-[0.18em] text-[#6b8f34] uppercase">FAQ</p>
+          <h2 id="faq-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] text-[#17251e] sm:text-4xl">
+            Pertanyaan yang sering diajukan
+          </h2>
+        </div>
+
+        <div class="mt-12 space-y-4">
+          {faqs.map(({ question, answer }) => (
+            <details class="group rounded-2xl border border-[#17251e]/10 bg-white p-6 transition open:border-[#83b43b]/50">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-[#17251e]">
+                <span>{question}</span>
+                <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[#f8f9f5] text-[#526057] transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-4 text-sm leading-7 text-[#5d6a61]">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
