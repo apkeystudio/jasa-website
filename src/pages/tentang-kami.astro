@@ -7,17 +7,26 @@ import Footer from "../components/Footer.astro";
 import Favicons from "../components/Favicons.astro";
 import Navbar from "../components/Navbar.astro";
 import TopBar from "../components/TopBar.astro";
+import {
+  BRAND_NAME,
+  KNOWS_ABOUT,
+  SITE_DESCRIPTION,
+  SITE_EMAIL,
+  SITE_LANGUAGE,
+} from "../lib/seo";
 import "../styles/global.css";
 
 const canonicalUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : undefined;
 const siteRootUrl = Astro.site?.toString();
-const organizationId = canonicalUrl
-  ? new URL("#organization", canonicalUrl).toString()
+// Entity IDs must be root-based so every page references the SAME Organization
+// and WebSite nodes defined by the homepage/BaseLayout.
+const organizationId = Astro.site
+  ? new URL("#organization", Astro.site).toString()
   : undefined;
-const websiteId = canonicalUrl
-  ? new URL("#website", canonicalUrl).toString()
+const websiteId = Astro.site
+  ? new URL("#website", Astro.site).toString()
   : undefined;
 
 const whatsappNumber = "6282221584446";
@@ -32,7 +41,7 @@ const emailUrl = `mailto:${email}?subject=${encodeURIComponent(
 
 const pageTitle = "Tentang Bangunkode | Cara Kami Mengerjakan Website";
 const pageDescription =
-  "Bangunkode mengerjakan website, aplikasi web, dan custom plugin WordPress. Lingkup dan harga disepakati sebelum pengerjaan. Lihat cara kerja dan 11 proyek yang sudah dikerjakan.";
+  "Bangunkode mengerjakan website, aplikasi web, dan custom plugin WordPress. Lingkup dan harga disepakati sebelum pengerjaan. Lihat 11 proyek.";
 const ogImagePath = "/img/seo/og-beranda.jpg";
 const ogImageUrl = Astro.site
   ? new URL(ogImagePath, Astro.site).toString()
@@ -129,20 +138,24 @@ const structuredData = {
     {
       "@type": "Organization",
       ...(organizationId && { "@id": organizationId }),
-      name: "Bangunkode",
+      name: BRAND_NAME,
       ...(siteRootUrl && { url: siteRootUrl }),
+      description: SITE_DESCRIPTION,
       logo: logoUrl,
-      email,
+      image: logoUrl,
+      email: SITE_EMAIL,
       contactPoint: [
         {
           "@type": "ContactPoint",
           contactType: "customer service",
           telephone: "+6282221584446",
-          email,
+          email: SITE_EMAIL,
           areaServed: "ID",
           availableLanguage: ["id", "en"],
         },
       ],
+      knowsAbout: KNOWS_ABOUT,
+      areaServed: { "@type": "Country", name: "Indonesia" },
     },
     ...(canonicalUrl && siteRootUrl && organizationId
       ? [
@@ -150,8 +163,9 @@ const structuredData = {
             "@type": "WebSite",
             "@id": websiteId,
             url: siteRootUrl,
-            name: "Bangunkode",
-            inLanguage: "id-ID",
+            name: BRAND_NAME,
+            description: SITE_DESCRIPTION,
+            inLanguage: SITE_LANGUAGE,
             publisher: { "@id": organizationId },
           },
           {
@@ -160,7 +174,7 @@ const structuredData = {
             url: canonicalUrl,
             name: pageTitle,
             description: pageDescription,
-            inLanguage: "id-ID",
+            inLanguage: SITE_LANGUAGE,
             about: { "@id": organizationId },
             ...(websiteId && { isPartOf: { "@id": websiteId } }),
           },

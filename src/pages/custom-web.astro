@@ -7,7 +7,7 @@ import "../styles/global.css";
 
 const title = "Jasa Pembuatan Website Custom Mulai Rp6 Jutaan | Bangunkode";
 const description =
-  "Jasa pembuatan website custom sesuai request dengan teknologi terbaru, email custom perusahaan, domain .com, VPS standar, serta Free Bug & Maintenance 6 bulan. Harga mulai Rp6 jutaan menyesuaikan fitur.";
+  "Jasa pembuatan website custom sesuai request. Termasuk email perusahaan, domain .com, VPS, dan free maintenance 6 bulan. Harga mulai Rp6 jutaan.";
 
 const serviceId = Astro.site
   ? new URL("#custom-web-service", Astro.site).toString()
@@ -46,6 +46,17 @@ const schemaNodes = [
     "@type": "Service",
     ...(serviceId && { "@id": serviceId }),
     name: "Jasa Pembuatan Website Custom",
+    alternateName: [
+      "Jasa Bikin Website Custom",
+      "Jasa Website Custom Sesuai Request",
+      "Jasa Pembuatan Website Custom Perusahaan",
+    ],
+    serviceType: [
+      "Jasa pembuatan website custom",
+      "Website custom sesuai request",
+      "Integrasi API",
+      "Sistem web custom",
+    ],
     description,
     provider: { "@id": new URL("#organization", Astro.site!).toString() },
     areaServed: { "@type": "Country", name: "Indonesia" },
@@ -71,6 +82,11 @@ const schemaNodes = [
 <BaseLayout
   title={title}
   description={description}
+  ogImage="/img/seo/og-beranda.jpg"
+  ogImageAlt="Jasa pembuatan website custom Bangunkode sesuai request bisnis"
+  ogImageType="image/jpeg"
+  ogImageWidth={1200}
+  ogImageHeight={675}
   schemaNodes={schemaNodes}
 >
   <TopBar
@@ -93,7 +109,7 @@ const schemaNodes = [
             id="hero-title"
             class="text-[clamp(2.4rem,5.5vw,4.75rem)] leading-[1.05] font-semibold tracking-[-0.06em] text-[#17251e]"
           >
-            Website custom sesuai request, mulai Rp6 jutaan.
+            Jasa pembuatan website custom sesuai request, mulai Rp6 jutaan.
           </h1>
           <p class="mt-6 max-w-xl text-base leading-7 text-[#5d6a61] sm:text-lg sm:leading-8">
             Bangun sistem dan tampilan web yang dirancang khusus mengikuti alur bisnis Anda dengan <strong class="font-semibold text-[#17251e]">teknologi terbaru</strong>. Sudah termasuk <strong class="font-semibold text-[#17251e]">email custom perusahaan</strong>, domain <code class="rounded bg-[#eef5df] px-1.5 py-0.5 text-sm font-semibold text-[#3f5e20]">.com</code>, server <strong class="font-semibold text-[#17251e]">VPS standar</strong>, serta <strong class="font-semibold text-[#17251e]">Free Bug &amp; Maintenance 6 bulan</strong>.
@@ -101,7 +117,7 @@ const schemaNodes = [
 
           <div class="mt-9 flex flex-col gap-3.5 sm:flex-row sm:items-center">
             <a
-              href="/kontak"
+              href="/kontak/"
               class="inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full bg-[#17251e] px-7 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#2a4032]"
             >
               Konsultasi Proyek Custom <span aria-hidden="true">→</span>
@@ -355,12 +371,49 @@ const schemaNodes = [
 
           <div class="mt-8 border-t border-white/10 pt-6">
             <a
-              href="/kontak"
+              href="/kontak/"
               class="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-[#c8ef75] px-7 text-sm font-semibold text-[#17251e] transition hover:bg-[#d8f694]"
             >
               Diskusikan Fitur &amp; Minta Penawaran <span aria-hidden="true">→</span>
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layanan terkait -->
+    <section class="border-y border-[#17251e]/[0.07] bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-12" aria-labelledby="related-title">
+      <div class="mx-auto max-w-7xl">
+        <div class="max-w-2xl">
+          <p class="text-xs font-bold tracking-[0.18em] text-[#6b8f34] uppercase">Layanan terkait</p>
+          <h2 id="related-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] text-[#17251e] sm:text-4xl">
+            Butuh website yang lebih ringkas atau fitur khusus?
+          </h2>
+          <p class="mt-4 text-sm leading-7 text-[#69766d] sm:text-base">
+            Pilih layanan yang paling dekat dengan kebutuhan Anda, atau lihat portofolio yang sudah dikerjakan.
+          </p>
+        </div>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="/jasa-landing-page/" class="group rounded-2xl border border-[#17251e]/10 bg-[#f8f9f5] p-6 transition hover:border-[#83b43b]/60 hover:bg-white">
+            <h3 class="text-lg font-semibold text-[#17251e]">Jasa landing page</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5d6a61]">Satu halaman fokus untuk campaign, mulai Rp550.000.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#52762c]">Lihat paket <span aria-hidden="true">→</span></span>
+          </a>
+          <a href="/jasa-pembuatan-website-smm/" class="group rounded-2xl border border-[#17251e]/10 bg-[#f8f9f5] p-6 transition hover:border-[#83b43b]/60 hover:bg-white">
+            <h3 class="text-lg font-semibold text-[#17251e]">Website SMM panel</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5d6a61]">Panel SMM multi API dan pembayaran bank atau crypto.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#52762c]">Lihat paket <span aria-hidden="true">→</span></span>
+          </a>
+          <a href="/jasa-custom-plugin-wordpress/" class="group rounded-2xl border border-[#17251e]/10 bg-[#f8f9f5] p-6 transition hover:border-[#83b43b]/60 hover:bg-white">
+            <h3 class="text-lg font-semibold text-[#17251e]">Custom plugin WordPress</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5d6a61]">Fitur WooCommerce, integrasi API, dan custom code.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#52762c]">Lihat jasa <span aria-hidden="true">→</span></span>
+          </a>
+          <a href="/portofolio/" class="group rounded-2xl border border-[#17251e]/10 bg-[#f8f9f5] p-6 transition hover:border-[#83b43b]/60 hover:bg-white">
+            <h3 class="text-lg font-semibold text-[#17251e]">Portofolio website</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5d6a61]">11 proyek website yang sudah tayang di berbagai bidang.</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#52762c]">Buka portofolio <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </div>
     </section>

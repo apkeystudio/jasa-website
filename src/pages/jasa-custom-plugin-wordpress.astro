@@ -7,20 +7,29 @@ import Footer from "../components/Footer.astro";
 import Favicons from "../components/Favicons.astro";
 import Navbar from "../components/Navbar.astro";
 import TopBar from "../components/TopBar.astro";
+import {
+  BRAND_NAME,
+  KNOWS_ABOUT,
+  SITE_DESCRIPTION,
+  SITE_EMAIL,
+  SITE_LANGUAGE,
+} from "../lib/seo";
 import "../styles/global.css";
 
 const canonicalUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : undefined;
 const siteRootUrl = Astro.site?.toString();
-const organizationId = canonicalUrl
-  ? new URL("#organization", canonicalUrl).toString()
+// Entity IDs must be root-based so every page references the SAME Organization
+// and WebSite nodes defined by the homepage/BaseLayout.
+const organizationId = Astro.site
+  ? new URL("#organization", Astro.site).toString()
   : undefined;
-const websiteId = canonicalUrl
-  ? new URL("#website", canonicalUrl).toString()
+const websiteId = Astro.site
+  ? new URL("#website", Astro.site).toString()
   : undefined;
-const serviceId = canonicalUrl
-  ? new URL("#custom-plugin-service", canonicalUrl).toString()
+const serviceId = Astro.site
+  ? new URL("#custom-plugin-service", Astro.site).toString()
   : undefined;
 
 const whatsappNumber = "6282221584446";
@@ -86,8 +95,9 @@ const pageSchemas =
           "@type": "WebSite",
           "@id": websiteId,
           url: siteRootUrl,
-          name: "Bangunkode",
-          inLanguage: "id-ID",
+          name: BRAND_NAME,
+          description: SITE_DESCRIPTION,
+          inLanguage: SITE_LANGUAGE,
           publisher: { "@id": organizationId },
         },
         {
@@ -98,7 +108,7 @@ const pageSchemas =
           description: pageDescription,
           isPartOf: { "@id": websiteId },
           about: { "@id": organizationId },
-          inLanguage: "id-ID",
+          inLanguage: SITE_LANGUAGE,
         },
       ]
     : [];
@@ -109,20 +119,24 @@ const structuredData = {
     {
       "@type": "Organization",
       ...(organizationId && { "@id": organizationId }),
-      name: "Bangunkode",
+      name: BRAND_NAME,
       ...(siteRootUrl && { url: siteRootUrl }),
+      description: SITE_DESCRIPTION,
       logo: logoUrl,
-      email,
+      image: logoUrl,
+      email: SITE_EMAIL,
       contactPoint: [
         {
           "@type": "ContactPoint",
           contactType: "customer service",
           telephone: "+6282221584446",
-          email,
+          email: SITE_EMAIL,
           areaServed: "ID",
           availableLanguage: ["id", "en"],
         },
       ],
+      knowsAbout: KNOWS_ABOUT,
+      areaServed: { "@type": "Country", name: "Indonesia" },
     },
     ...pageSchemas,
     {
@@ -218,7 +232,7 @@ const structuredData = {
             WordPress dan WooCommerce
           </p>
           <h1 id="page-heading" class="mx-auto mt-6 max-w-4xl text-4xl leading-[1.08] font-semibold tracking-[-0.055em] sm:text-5xl lg:text-7xl">
-            Fitur khusus untuk alur kerja bisnis Anda.
+            Jasa custom plugin WordPress untuk alur kerja bisnis Anda.
           </h1>
           <p class="mx-auto mt-6 max-w-3xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
             Custom plugin WordPress untuk alur WooCommerce, checkout, dashboard, dan integrasi API.

@@ -1,36 +1,38 @@
 import type { APIRoute } from "astro";
 
-// Search engines (Google, Bing, DuckDuckGo, dsb.) tetap boleh mengindeks dan
-// merayapi seluruh situs. Bot AI/LLM di bawah ini dilarang merayapi,
-// mengambil, maupun menyimpan isi halaman untuk pelatihan ataupun pencarian
-// berbasis AI. Aturan per agen ditulis satu per satu agar dibaca semua parser.
-const aiAgents = [
+// Mesin pencari reguler dan bot pencarian/jawaban AI diizinkan mengindeks dan
+// merayapi seluruh situs. Bot yang hanya untuk pelatihan model AI diblokir.
+const aiSearchAgents = [
   // OpenAI / ChatGPT
-  "GPTBot",
   "OAI-SearchBot",
   "ChatGPT-User",
   // Anthropic / Claude
-  "ClaudeBot",
-  "Claude-User",
   "Claude-SearchBot",
-  "anthropic-ai",
-  // Google Gemini / AI mode dan Apple Intelligence (bot pencarian reguler tetap diizinkan lewat *)
+  "Claude-User",
+  // Google Gemini / AI mode dan Apple Intelligence
   "Google-Extended",
   "Applebot-Extended",
-  // Meta AI
-  "Meta-ExternalAgent",
+  // Meta AI (pengambilan saat diminta pengguna)
   "Meta-ExternalFetcher",
   // Perplexity
   "PerplexityBot",
   "Perplexity-User",
-  // Pelatihan model lain dan dataset terbuka
+  // Search/answer engines lain
+  "DuckAssistBot",
+  "Amazonbot",
+];
+
+// Bot khusus pelatihan/scraping dataset AI.
+const aiTrainingAgents = [
+  "GPTBot",
+  "ClaudeBot",
+  "anthropic-ai",
+  "Meta-ExternalAgent",
   "CCBot",
   "cohere-ai",
   "Bytespider",
-  "Amazonbot",
-  "DuckAssistBot",
-  "YouBot",
   "AI2Bot",
+  "YouBot",
 ];
 
 export const GET: APIRoute = () => {
@@ -41,9 +43,12 @@ export const GET: APIRoute = () => {
     "User-agent: *",
     "Allow: /",
     "",
-    "# Bot AI/LLM tidak diizinkan merayapi atau mengambil isi situs",
-    "# untuk pelatihan, pengideksan pencarian AI, maupun jawaban AI.",
-    ...aiAgents.flatMap((agent) => [
+    "# Bot pencarian dan jawaban AI diizinkan (AEO/AI Search).",
+    ...aiSearchAgents.map((agent) => `User-agent: ${agent}`),
+    "Allow: /",
+    "",
+    "# Bot pelatihan model AI tidak diizinkan mengambil isi situs.",
+    ...aiTrainingAgents.flatMap((agent) => [
       `User-agent: ${agent}`,
       "Disallow: /",
       "",
@@ -51,7 +56,6 @@ export const GET: APIRoute = () => {
   ];
 
   if (site) {
-    lines.push(`Sitemap: ${new URL("sitemap.xml", site).toString()}`);
     lines.push(`Sitemap: ${new URL("sitemap-index.xml", site).toString()}`);
   }
 

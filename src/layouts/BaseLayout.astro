@@ -9,6 +9,7 @@ import {
   BRAND_NAME,
   KNOWS_ABOUT,
   SITE_DESCRIPTION,
+  SITE_EMAIL,
   SITE_LANGUAGE,
   SITE_LOCALE,
 } from "../lib/seo";
@@ -36,9 +37,9 @@ const {
   title,
   description,
   path = Astro.url.pathname,
-  ogImage,
-  ogImageAlt,
-  ogImageType,
+  ogImage = "/img/seo/og-beranda.jpg",
+  ogImageAlt = "Bangunkode, jasa pembuatan website dan aplikasi untuk bisnis Indonesia",
+  ogImageType = "image/jpeg",
   ogImageWidth = 1200,
   ogImageHeight = 630,
   ogType = "website",
@@ -74,6 +75,24 @@ const pageNode = {
   ...pageSchema,
 };
 
+const isHomePage = Boolean(canonicalUrl && siteRootUrl && canonicalUrl === siteRootUrl);
+const breadcrumbNode =
+  canonicalUrl && siteRootUrl && !isHomePage
+    ? {
+        "@type": "BreadcrumbList",
+        "@id": new URL("#breadcrumb", canonicalUrl).toString(),
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Beranda", item: siteRootUrl },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: title.replace(/\s*\|\s*Bangunkode$/, ""),
+            item: canonicalUrl,
+          },
+        ],
+      }
+    : undefined;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -84,6 +103,17 @@ const structuredData = {
       ...(siteRootUrl && { url: siteRootUrl }),
       description: SITE_DESCRIPTION,
       ...(logoUrl && { logo: logoUrl, image: logoUrl }),
+      email: SITE_EMAIL,
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          contactType: "customer service",
+          telephone: "+6282221584446",
+          email: SITE_EMAIL,
+          areaServed: "ID",
+          availableLanguage: ["id", "en"],
+        },
+      ],
       knowsAbout: KNOWS_ABOUT,
       areaServed: { "@type": "Country", name: "Indonesia" },
       ...organization,
@@ -102,6 +132,7 @@ const structuredData = {
         ]
       : []),
     pageNode,
+    ...(breadcrumbNode ? [breadcrumbNode] : []),
     ...schemaNodes,
   ],
 };

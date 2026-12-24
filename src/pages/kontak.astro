@@ -75,6 +75,20 @@ const services = [
     linkText: "Lihat jasa custom plugin",
   },
   {
+    label: "Untuk kebutuhan khusus",
+    name: "Website custom",
+    description: "Website dibangun dari nol sesuai request, mulai Rp6 jutaan.",
+    href: "/custom-web/",
+    linkText: "Lihat jasa website custom",
+  },
+  {
+    label: "Untuk bisnis SMM",
+    name: "Website SMM panel",
+    description: "Panel SMM multi API dengan pembayaran bank atau crypto.",
+    href: "/jasa-pembuatan-website-smm/",
+    linkText: "Lihat paket website SMM",
+  },
+  {
     label: "Referensi",
     name: "Portofolio proyek",
     description: "Sebelas website yang sudah dikerjakan untuk berbagai bidang usaha.",
@@ -415,7 +429,7 @@ const schemaNodes = [
             </p>
           </div>
 
-          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <article class="group flex flex-col rounded-2xl border border-[#17251e]/[0.09] bg-[#f8f9f5] p-6 transition duration-200 hover:-translate-y-1 hover:border-[#8db949]/70 hover:bg-white hover:shadow-[0_16px_40px_-24px_rgba(23,37,30,0.25)]">
                 <span class="w-fit rounded-full bg-white px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[#5f6b62] group-hover:bg-[#eef5df] group-hover:text-[#52762c]">{service.label}</span>

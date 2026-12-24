@@ -17,7 +17,7 @@ const emailUrl = `mailto:${email}?subject=${encodeURIComponent(
 
 const title = "Jasa Pembuatan Website Profesional | Bangunkode";
 const description =
-  "Jasa pembuatan website Bangunkode: company profile, toko online, landing page, dan custom plugin WordPress. Harga disepakati sebelum pengerjaan.";
+  "Jasa pembuatan website Bangunkode: company profile, toko online, landing page, website custom, dan custom plugin WordPress. Harga disepakati sebelum pengerjaan.";
 const serviceId = Astro.site
   ? new URL("#website-service", Astro.site).toString()
   : undefined;
@@ -62,6 +62,15 @@ const services = [
     href: "/jasa-custom-plugin-wordpress/",
     linkText: "Lihat jasa custom plugin",
   },
+  {
+    number: "06",
+    name: "Website Custom",
+    description:
+      "Sistem dan tampilan web yang dibangun dari nol mengikuti alur bisnis Anda.",
+    label: "Untuk kebutuhan khusus",
+    href: "/custom-web/",
+    linkText: "Lihat jasa website custom",
+  },
 ];
 
 const pricing = [
@@ -78,6 +87,20 @@ const pricing = [
     note: "Biaya akhir mengikuti jumlah fitur dan integrasi.",
     href: "/jasa-custom-plugin-wordpress/",
     linkText: "Lihat rincian jasa",
+  },
+  {
+    name: "Website SMM panel",
+    price: "Mulai Rp1.500.000",
+    note: "Termasuk domain .com, server VPS/hosting, dan maintenance 6 bulan.",
+    href: "/jasa-pembuatan-website-smm/",
+    linkText: "Lihat paket website SMM",
+  },
+  {
+    name: "Website custom",
+    price: "Mulai Rp6 jutaan",
+    note: "Dibangun sesuai request, termasuk email perusahaan dan VPS.",
+    href: "/custom-web/",
+    linkText: "Lihat jasa website custom",
   },
   {
     name: "Company profile, toko online, portofolio",
@@ -176,6 +199,9 @@ const schemaNodes = [
         "@type": "Service",
         name: service.name,
         description: service.description,
+        ...("href" in service && Astro.site
+          ? { url: new URL(service.href, Astro.site).toString() }
+          : {}),
       },
     })),
   },
@@ -220,7 +246,7 @@ const schemaNodes = [
               id="hero-title"
               class="mt-5 text-[clamp(2.5rem,5.9vw,5rem)] leading-[1.05] font-semibold tracking-[-0.055em] text-[#17251e]"
             >
-              Website yang menghubungi
+              Jasa pembuatan website yang menghubungi
               <span class="relative inline-block whitespace-nowrap">
                 calon pelanggan
                 <span class="absolute -bottom-1 left-0 -z-10 h-3 w-full rounded-full bg-[#c8ef75] sm:-bottom-2 sm:h-4"></span>
@@ -298,7 +324,7 @@ const schemaNodes = [
             <div class="max-w-2xl">
               <p class="text-xs font-semibold tracking-[0.16em] text-[#557428] uppercase">Layanan</p>
               <h2 id="services-title" class="mt-4 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:text-4xl lg:text-5xl">
-                Lima jenis website yang bisa dikerjakan.
+                Enam jenis website yang bisa dikerjakan.
               </h2>
             </div>
             <p class="max-w-md text-sm leading-7 text-[#5b675e] sm:text-base">
@@ -332,7 +358,7 @@ const schemaNodes = [
               Angka yang bisa Anda periksa sebelum mulai.
             </h2>
             <p class="mt-5 max-w-md text-sm leading-7 text-[#5b675e] sm:text-base">
-              Dua layanan punya harga tetap. Sisanya dihitung dari lingkup, dan penawaran itu yang berlaku sampai proyek selesai.
+              Empat layanan punya harga awal yang jelas. Sisanya dihitung dari lingkup, dan penawaran itu yang berlaku sampai proyek selesai.
             </p>
           </div>
 
